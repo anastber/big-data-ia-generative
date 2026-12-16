@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous la réponse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a staged descent through the six parts of the report, every number sourced
+   IDEA a core sample drilled under a chatbot answer: one stratum per part, each a theatre set where the mechanism is acted out
+   PICTURE per beat one working mechanism: token grid, shrinking cube, sieve, table of workers, corridor and globe of the real Wikidata extraction, 16 000 GPUs
+   COLOUR fixed palette by stratum: white, ochre, clay, sage, night, deep water, mine black; vermilion caret as the through-line
+   TYPE Archivo expanded 800 display, Instrument Sans text, Instrument Serif italic accent, Plex Mono for tokens and data
+   LAYOUT pinned scenes of beats: text column left, mechanism right; phone: text on top, mechanism below, both inside one screen */
+:root{color-scheme:light;--ink:#15110e;--ochre:#f2b134;--clay:#c4502f;--sage:#2f6f5e;--moss:#173a31;--night:#0e1014;--deep:#0a1822;--core:#0b0807;--volt:#ff4a1c;--water:#4cb3e6;--copper:#c27a45;--sand:#ffd28a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--night);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.disp{font-family:"Archivo","Arial Black",sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.025em;line-height:1;text-wrap:balance;margin:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:-.01em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.caret{display:inline-block;width:.08em;height:.8em;background:var(--volt);margin-left:.06em;vertical-align:-.04em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+
+/* chrome */
+header.top{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;gap:14px;padding:10px max(3vw,16px);color:var(--hc,#15110e);transition:color .35s}
+.brand{font-weight:600;white-space:nowrap}
+.chap{flex:1;font-size:14px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-btn{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--volt);color:#fff;font-weight:600;white-space:nowrap}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--volt);z-index:81;width:0}
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:70;display:none;list-style:none;margin:0;padding:12px 12px 12px 26px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:14px;font-size:13px}
+@media(min-width:1100px){.rail{display:block}}
+.rail::before{content:"";position:absolute;left:14px;top:20px;bottom:20px;width:2px;background:#ddd}
+.rail li{position:relative;padding:3px 0}
+.rail button{background:none;border:0;padding:4px 0;color:#888;text-align:left;min-height:28px}
+.rail li::before{content:"";position:absolute;left:-17px;top:12px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #ccc}
+.rail li.on button{color:var(--ink);font-weight:600}
+.rail li.on::before{background:var(--volt);border-color:var(--volt)}
+.rw{position:fixed;inset:0;z-index:85;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.rw span{font:800 clamp(30px,6vw,80px)/1 "Archivo",sans-serif;font-stretch:125%;color:#fff;background:var(--volt);padding:10px 22px;transform:skewX(-8deg)}
+.rewinding .rw{opacity:1}
+
+/* scenes and beats */
+.scene{position:relative;overflow:hidden}
+.beat{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(80px,11vh,120px) max(4vw,16px) clamp(28px,6vh,64px)}
+@media(min-width:1100px){.beat{padding-left:200px}}
+.anim .scene.pin{height:100svh}
+.anim .scene.pin .beat{position:absolute;inset:0;min-height:0}
+.txt{max-width:520px;position:relative;z-index:3}
+.kick{font-size:14px;font-weight:600;margin:0 0 12px;opacity:.8}
+.txt h2{font-size:clamp(28px,3.5vw,54px);margin-bottom:16px}
+.txt p{margin:0 0 12px;font-size:17px;max-width:60ch}
+.note{font-size:13px;opacity:.78}
+.src{font:500 13px "IBM Plex Mono",monospace;text-decoration:none;padding:1px 4px;border-radius:4px;background:rgba(0,0,0,.12);white-space:nowrap}
+.dark .src{background:rgba(255,255,255,.14)}
+.vis{position:relative;height:min(68svh,640px);min-height:280px;z-index:2}
+.cv{position:relative;flex:1;min-height:150px}
+.cv canvas,.vis>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stack{display:flex;flex-direction:column;gap:12px}
+.num{font:800 clamp(34px,4.4vw,70px)/1 "Archivo",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.lbl{font-size:14px;font-weight:600}
+@media(max-width:760px){
+  .beat{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:12px;padding-top:62px;padding-bottom:18px}
+  .txt h2{font-size:25px;margin-bottom:10px}
+  .txt p{font-size:15px;margin-bottom:8px}
+  .kick{margin-bottom:6px;font-size:13px}
+  .vis{height:46svh;min-height:220px}
+  .anim .vis{height:100%;min-height:0}
+  .num{font-size:30px}
+  .hide-sm{display:none!important}
+  .vis.stack{justify-content:flex-start!important}
+  .txt .note{display:none}
+}
+
+/* drills between strata */
+.drill{position:relative;height:78svh;min-height:420px;display:grid;align-content:center;padding:0 max(4vw,16px);overflow:hidden}
+@media(min-width:1100px){.drill{padding-left:200px}}
+.drill svg{position:absolute;inset:0;width:100%;height:100%}
+.drill .dt{position:relative;z-index:2}
+.drill .dn{font-size:15px;font-weight:600;margin:0 0 10px}
+.drill h2{font-size:clamp(44px,8.5vw,130px);max-width:14ch}
+
+/* hero */
+.hero{background:#fff;height:100svh}
+.anim .hero{height:100svh}
+.hero .floor{position:absolute;left:0;right:0;top:72%;bottom:0;background:#e6e1d9}
+.hero-in{position:absolute;inset:0;padding:clamp(70px,10vh,110px) max(4vw,16px) 0}
+@media(min-width:1100px){.hero-in{padding-left:200px}}
+.hero h1{font-size:clamp(52px,9vw,150px);max-width:9ch}
+.hero .lede{max-width:46ch;font-size:18px;margin:18px 0 0;color:#3d3832}
+.chat{position:absolute;right:max(4vw,16px);top:40%;width:min(460px,40vw);z-index:4}
+.bub{background:#fff;border:1px solid #e1dbd2;border-radius:22px;padding:13px 18px;font-size:clamp(15px,1.3vw,18px);box-shadow:0 24px 40px -26px rgba(0,0,0,.45);margin-bottom:12px}
+.bub.q{background:var(--ink);color:#fff;border-color:var(--ink);margin-left:16%;border-bottom-right-radius:6px}
+.bub.a{margin-right:6%;border-bottom-left-radius:6px;min-height:3.2em}
+.bub.a span{display:inline-block;will-change:transform}
+.pill{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:6px 14px;border-radius:99px;z-index:5}
+.cred{position:absolute;left:max(4vw,16px);bottom:60px;font-size:13px;color:#5d564e;z-index:3}
+@media(min-width:1100px){.cred{left:200px}}
+@media(max-width:760px){.chat{left:16px;right:16px;width:auto;top:auto;bottom:21%}.hero .lede{font-size:16px}.cred{display:none}}
+
+/* S1 collecte */
+.s1{background:var(--ochre);color:var(--ink)}
+.split{display:flex;height:58px;border-radius:10px;overflow:hidden;background:rgba(21,17,14,.1)}
+.split i{display:block;height:100%;width:0}
+.split .a{background:var(--ink)}
+.split .b{background:#8a3b12}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.legend2 b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.docs{position:absolute;inset:0}
+.doc{position:absolute;width:min(380px,86%);background:#fffdf7;color:var(--ink);border-radius:6px;padding:22px 22px 26px;box-shadow:0 30px 50px -30px rgba(0,0,0,.55);opacity:0}
+.doc h3{font:800 18px/1.2 "Archivo",sans-serif;font-stretch:110%;margin:0 0 10px}
+.doc p{margin:0;font-size:15px}
+.doc .rule{height:6px;background:repeating-linear-gradient(90deg,#d9d2c4 0 60%,transparent 60% 100%);margin:12px 0;opacity:.8}
+.stamp{position:absolute;right:-10px;top:-16px;font:800 15px "Archivo",sans-serif;font-stretch:110%;color:var(--volt);border:3px solid var(--volt);border-radius:8px;padding:4px 10px;background:#fffdf7;transform:rotate(8deg) scale(1.6);opacity:0;white-space:nowrap}
+
+/* S2 tamis */
+.s2{background:var(--clay);color:#fff5ec}
+.s2 .src{background:rgba(255,255,255,.18)}
+.blk{position:absolute;left:58%;top:12%;bottom:12%;width:16%;min-width:90px;border-radius:12px;background:#7a2d18;padding:14px 12px;display:flex;flex-direction:column;gap:9px;z-index:1}
+.blk b{font-size:13px;font-weight:600;margin-bottom:4px}
+.blk i{display:block;height:12px;border-radius:3px;background:#15110e}
+.bcard{position:absolute;left:0;width:min(300px,52%);background:#fff5ec;color:var(--ink);border-radius:10px;padding:12px 14px;font-size:14px;box-shadow:0 18px 30px -22px rgba(0,0,0,.6);z-index:2}
+.bcard em{position:absolute;right:-8px;top:-12px;font:800 13px "Archivo",sans-serif;font-stretch:110%;font-style:normal;color:#fff;background:var(--volt);padding:3px 8px;border-radius:6px;transform:rotate(6deg);opacity:0}
+.tline{position:relative;height:96px;margin-bottom:8px}
+.tline .ax{position:absolute;left:0;right:0;top:44px;height:2px;background:rgba(255,245,236,.5)}
+.tline .band{position:absolute;top:30px;height:30px;background:var(--sand);border-radius:6px;width:0}
+.tline .tk{position:absolute;top:66px;font:500 13px "IBM Plex Mono",monospace;transform:translateX(-50%)}
+.tline .now{position:absolute;top:6px;font-size:13px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.tline .now::after{content:"";display:block;width:2px;height:40px;background:#fff;margin:2px auto 0}
+
+/* S3 mains */
+.s3{background:var(--sage);color:#fff}
+.s3 .src{background:rgba(255,255,255,.18)}
+.full{display:block;padding:0}
+.full .set{position:absolute;inset:0}
+.cloth{position:absolute;left:0;right:0;top:60%;height:24%;z-index:4;background:repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0 3px,transparent 3px 46px,rgba(255,255,255,.5) 46px 49px,transparent 49px 92px),linear-gradient(#fbfaf7,#e7e5df);box-shadow:0 -2px 0 rgba(0,0,0,.12)}
+.mfloor{position:absolute;left:0;right:0;top:84%;bottom:0;background:var(--moss);z-index:4}
+.m-title{position:absolute;left:max(4vw,16px);top:clamp(70px,10vh,100px);font-size:clamp(34px,5.8vw,92px);color:#fff;z-index:5}
+@media(min-width:1100px){.m-title{left:200px}}
+.auto{position:relative;display:inline-block}
+.strike{position:absolute;left:-2%;right:-2%;top:50%;height:.1em;background:var(--volt);transform:scaleX(0);transform-origin:left;border-radius:.05em}
+.hand{display:block;color:#ffcf96;font-size:1.06em;line-height:1.05;opacity:0}
+.g6{position:absolute;left:3%;right:3%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 2%}
+@media(min-width:1100px){.g6{left:200px}}
+.people{top:33%;height:27%;z-index:3}
+.person{position:relative;height:100%}
+.person svg{position:absolute;inset:0;width:100%;height:100%}
+.laps{top:52.5%;height:8.5%;z-index:5}
+.lap{justify-self:center;width:46%;height:100%;background:linear-gradient(#454a53,#262a30);border-radius:7px 7px 2px 2px;position:relative}
+.lap::after{content:"";position:absolute;left:50%;top:42%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#bfe9ff;box-shadow:0 0 10px #bfe9ff}
+.roles{top:calc(60% + 14px);z-index:5;text-align:center;font-size:13px;color:var(--ink);font-weight:600;opacity:0}
+.mcap{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:calc(84% + 14px);z-index:5;font-size:16px;color:#e6f1ec;max-width:70ch}
+@media(min-width:1100px){.mcap{left:200px}}
+@media(max-width:760px){.people{top:40%;height:20%}.laps{top:55.5%;height:5%}.lap{width:62%}.roles{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px;font-size:12px}.mcap{font-size:14px;top:calc(84% + 8px)}.g6{left:1%;right:1%}}
+.abcard{background:#fff;color:var(--ink);border-radius:18px;padding:18px;max-width:520px}
+.abcard p{margin:0 0 12px;font-size:15px}
+.abrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.abrow button{text-align:left;border:2px solid #d8d4ce;background:#faf8f5;border-radius:12px;padding:12px;min-height:44px;font-size:14px}
+.abrow button:hover{border-color:var(--ink)}
+.abrow button.pick{border-color:var(--sage);background:#e6f1ec}
+.abrow i{display:block;height:7px;border-radius:4px;background:#d8d4ce;margin-top:7px}
+.abmsg{font-size:14px;margin-top:10px;font-weight:600;color:var(--sage);min-height:1.5em}
+.heads{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:520px;margin-top:16px}
+.heads i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16);transition:background .2s}
+.heads i.on{background:#ffcf96}
+.pay{display:grid;gap:18px}
+.prow .pl{font-size:14px;margin-bottom:6px}
+.ptrack{position:relative;height:30px;background:rgba(255,255,255,.12);border-radius:6px}
+.pbar{position:absolute;top:0;bottom:0;left:0;border-radius:6px;background:#ffcf96;width:0}
+.pval{font:800 22px "Archivo",sans-serif;font-stretch:110%;margin-top:4px;font-variant-numeric:tabular-nums}
+.paxis{display:flex;justify-content:space-between;font:500 13px "IBM Plex Mono",monospace;opacity:.7}
+.reasons{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.reasons li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.18);border-radius:12px;padding:12px 14px;opacity:.15}
+.reasons b{font:800 24px/1 "Archivo",sans-serif;color:#ffcf96}
+
+/* S4 machines */
+.s4{background:var(--night);color:#eef0f3}
+.bg{position:absolute;inset:0;z-index:0}
+.corr{position:absolute;inset:0;perspective:640px;perspective-origin:62% 46%;overflow:hidden}
+.world{position:absolute;left:62%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.rack{position:absolute;left:-100px;top:-150px;width:200px;height:300px;border-radius:4px;background:repeating-linear-gradient(#0000 0 15px,rgba(255,255,255,.07) 15px 17px),var(--rb);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);backface-visibility:hidden}
+.rack i{position:absolute;width:5px;height:5px;border-radius:50%;background:#56e39f;box-shadow:0 0 8px #56e39f;animation:blink 1.2s steps(2) infinite}
+.rack i.r{background:var(--volt);box-shadow:0 0 8px var(--volt)}
+.plane{position:absolute;left:-260px;width:520px}
+.end{position:absolute;left:-260px;top:-150px;width:520px;height:300px;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.35) 60%,rgba(255,255,255,0))}
+.fog{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 45%,rgba(14,16,20,0) 30%,rgba(14,16,20,.85) 85%);pointer-events:none}
+.globe{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,20,.94) 0,rgba(14,16,20,.75) 38%,rgba(14,16,20,0) 62%);z-index:1;pointer-events:none}
+@media(max-width:760px){.scrim{background:linear-gradient(180deg,rgba(14,16,20,.95) 0,rgba(14,16,20,.8) 40%,rgba(14,16,20,0) 62%)}.world{left:50%}.corr{perspective-origin:50% 60%}}
+.share{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:rgba(255,255,255,.08)}
+.share i{display:block;height:100%;width:0}
+.cbars{display:grid;gap:7px;margin-top:12px}
+.cbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.cbar s{display:block;height:14px;background:var(--volt);border-radius:3px;width:0;text-decoration:none}
+.cbar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:12px 0}
+.stats b{display:block;font:800 clamp(28px,3vw,44px)/1 "Archivo",sans-serif;font-stretch:110%;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;opacity:.85}
+.owners{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.owners span{font-size:13px;padding:3px 9px;border-radius:99px;background:#fff;color:var(--night)}
+
+/* S5 energie */
+.s5{background:var(--deep);color:#e8f3f8}
+.ebars{display:grid;gap:18px}
+.erow .el{font-size:14px;margin-bottom:6px}
+.etrack{position:relative;height:54px;background:rgba(255,255,255,.07);border-radius:8px}
+.ebar{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0;background:var(--water)}
+.ebar.proj{background:repeating-linear-gradient(135deg,var(--water) 0 8px,#2f7fa8 8px 16px)}
+.ebar b{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:800 22px "Archivo",sans-serif;color:#06121a;white-space:nowrap}
+.eaxis{display:flex;justify-content:space-between;font:500 13px "IBM Plex Mono",monospace;opacity:.65}
+.co2{display:flex;height:48px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.07);margin:10px 0}
+.co2 i{display:block;height:100%;width:0}
+.co2 .a{background:var(--water)}
+.co2 .b{background:repeating-linear-gradient(135deg,var(--volt) 0 8px,#c23a14 8px 16px)}
+.callout{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;font-size:14px}
+.svgfill{position:absolute;inset:0;width:100%;height:100%}
+
+/* S6 mine */
+.s6{background:var(--core);color:#efe7df}
+.s6 .src{background:rgba(255,255,255,.14)}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;margin-bottom:18px}
+.node{border:1px solid #4a3b31;border-radius:14px;padding:14px;opacity:.15;background:#15100d}
+.node b{display:block;font:800 20px "Archivo",sans-serif;font-stretch:110%}
+.node span{font-size:13px;opacity:.85}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ring{position:relative;text-align:center}
+.ring svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.ring .rv{position:absolute;left:0;right:0;top:38%;font:800 clamp(28px,3.6vw,48px)/1 "Archivo",sans-serif;font-stretch:110%;font-variant-numeric:tabular-nums}
+.ring p{margin:6px 0 0;font-size:14px}
+.minerals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.minerals span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid #4a3b31}
+.wgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:360px}
+.wgrid i{aspect-ratio:1;border-radius:3px;background:#2a211c;position:relative;overflow:hidden}
+.wgrid i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f,0%);background:var(--copper)}
+.wrange{position:relative;height:28px;background:#2a211c;border-radius:6px;margin:8px 0 4px}
+.wrange s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--copper) 0 8px,#8a5226 8px 16px);border-radius:6px;text-decoration:none;width:0}
+
+/* conclusion */
+.concl{background:#fff;color:var(--ink);padding:clamp(80px,12vh,140px) max(4vw,16px) 40px}
+@media(min-width:1100px){.concl{padding-left:200px}}
+.concl h2{font-size:clamp(44px,7vw,110px);max-width:12ch;margin-bottom:28px}
+.ccols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1100px}
+.ccols p{margin:0;font-size:17px}
+@media(max-width:860px){.ccols{grid-template-columns:minmax(0,1fr)}}
+.concl .rw-btn{margin:32px 0 10px;min-height:52px;font-size:17px}
+.biblio{background:#f3f1ed;color:var(--ink);padding:48px max(4vw,16px) 30px;font-size:14px}
+@media(min-width:1100px){.biblio{padding-left:200px}}
+.biblio h2{font-size:clamp(28px,3vw,40px);margin-bottom:18px}
+.biblio ol{margin:0;padding-left:2.4em;columns:2 420px;column-gap:40px}
+.biblio li{margin-bottom:9px;break-inside:avoid;scroll-margin-top:80px}
+.biblio li:target{background:#ffe08a}
+.biblio a{overflow-wrap:anywhere}
+footer{background:#f3f1ed;color:#6a625a;font-size:13px;padding:0 max(4vw,16px) 30px}
+@media(min-width:1100px){footer{padding-left:200px}}
+
+.static .bg{position:relative;height:70svh}
+@media(max-width:760px){
+  .wgrid{max-width:170px;gap:3px}
+  .blk{left:64%;width:30%}
+  .bcard{width:60%;font-size:13px}
+  .stats{gap:8px 14px;margin:8px 0}
+  .stats b{font-size:26px}
+  .ring p{font-size:12px}
+  .chain{gap:8px}
+  .node{padding:10px}
+  .node b{font-size:16px}
+  .ring svg{max-width:150px}
+  .ebar b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" id="prog"></div>
+<header class="top">
+  <span class="brand">Sous la réponse<span class="caret"></span></span>
+  <span class="chap" id="chap">Surface</span>
+  <button class="rw-btn" id="rw1" type="button">↺ Rembobiner</button>
+</header>
+<ol class="rail" id="rail" aria-label="Parties"></ol>
+<div class="rw" aria-hidden="true"><span>◀◀ rembobinage</span></div>
+
+<main>
+<!-- ================= SURFACE ================= -->
+<section class="scene hero" id="hero" data-chap="Surface" data-hc="#15110e">
+  <div class="floor"></div>
+  <div class="hero-in">
+    <h1 class="disp">Sous la réponse<span class="caret"></span></h1>
+    <p class="lede">Depuis la sortie de ChatGPT en 2022, un texte, une image ou du code s'obtiennent en quelques secondes. Mais on ne voit pas ce qui se cache derrière&nbsp;: les données, les personnes, les machines.</p>
+  </div>
+  <div class="chat" id="chat">
+    <div class="bub q">Comment as-tu été construit&nbsp;?</div>
+    <div class="bub a" id="ans"></div>
+  </div>
+  <p class="cred">Site compagnon du dossier de synthèse Big Data · Centrale Lyon · décembre 2026</p>
+  <div class="pill mono" id="pill">scroll</div>
+</section>
+
+<!-- ================= PARTIE 1 ================= -->
+<section class="drill" data-from="#ffffff" data-to="#f2b134" id="d1"><div class="dt"><p class="dn">Partie 1</p><h2 class="disp">D'où viennent les données&nbsp;?</h2></div></section>
+<section class="scene pin s1" id="s1" data-chap="1 · D'où viennent les données ?" data-hc="#15110e">
+  <div class="beat" data-beat="tok">
+    <div class="txt">
+      <p class="kick">1 · D'où viennent les données&nbsp;?</p>
+      <h2 class="disp">Un modèle apprend en prédisant la suite d'un texte.</h2>
+      <p>Il s'entraîne sur des fragments de mots, les <em>tokens</em>. GPT-3 en a vu environ 300 milliards en 2020 <a class="src" href="#ref1">[1]</a>. Quatre ans plus tard, Meta annonce plus de 15&nbsp;000 milliards de tokens pour Llama 3 <a class="src" href="#ref2">[2]</a>.</p>
+      <p class="note">Les méthodes d'entraînement ont aussi changé entre-temps.</p>
+    </div>
+    <div class="vis stack">
+      <div><div class="num" id="tokN">0 milliard</div><div class="lbl" id="tokL">GPT-3 · 2020</div></div>
+      <div class="cv"><canvas id="cvTok"></canvas></div>
+      <div class="note">1 case = 300 milliards de tokens <b id="tokX" style="opacity:0;margin-left:10px;font-size:15px">soit 50 fois plus</b></div>
+    </div>
+  </div>
+  <div class="beat" data-beat="corpus">
+    <div class="txt">
+      <p class="kick">1 · D'où viennent les données&nbsp;?</p>
+      <h2 class="disp">Une bonne partie vient d'Internet.</h2>
+      <p>Common Crawl archive des pages web et les met à disposition du public. Pour GPT-3, une version filtrée de ces archives pèse 60&nbsp;% de la pondération du corpus&nbsp;; le reste vient notamment de livres, de Wikipédia et de pages partagées sur Reddit <a class="src" href="#ref1">[1]</a>.</p>
+      <p>Pour les images, LAION-5B répertorie environ 5,85 milliards de paires image–description <a class="src" href="#ref3">[3]</a>.</p>
+    </div>
+    <div class="vis stack">
+      <div class="lbl">Corpus de GPT-3, pondération à l'entraînement</div>
+      <div class="split"><i class="a" id="ccA"></i><i class="b" id="ccB"></i></div>
+      <div class="legend2"><span><b style="background:#15110e"></b>Common Crawl filtré · <span id="ccAv">0</span>&nbsp;%</span><span><b style="background:#8a3b12"></b>livres, Wikipédia, pages partagées sur Reddit · <span id="ccBv">0</span>&nbsp;%</span></div>
+      <div style="margin-top:14px"><div class="num" id="laionN">0 milliard</div><div class="lbl">de paires image–description dans LAION-5B</div></div>
+      <div class="cv"><canvas id="cvMosaic"></canvas></div>
+    </div>
+  </div>
+  <div class="beat" data-beat="droit">
+    <div class="txt">
+      <p class="kick">1 · D'où viennent les données&nbsp;?</p>
+      <h2 class="disp">Accessible en ligne ne veut pas dire autorisé.</h2>
+      <p>Les auteurs n'ont pas forcément donné leur accord. Rendre un texte public n'est pas autoriser son usage pour entraîner un modèle commercial. L'Europe encadre la fouille de textes et impose des obligations aux fournisseurs de modèles <a class="src" href="#ref4">[4]</a> <a class="src" href="#ref5">[5]</a>.</p>
+      <p class="note">Cela ne garantit pas qu'un auteur retrouvera précisément ses textes dans un corpus.</p>
+    </div>
+    <div class="vis"><div class="docs">
+      <div class="doc" id="doc1" style="left:2%;top:6%"><span class="stamp" id="st1">réserve possible</span><h3>Directive (UE) 2019/790, art.&nbsp;4</h3><div class="rule"></div><p>Exception pour certaines activités de fouille de textes et de données. Les titulaires de droits peuvent réserver leurs droits, notamment par des moyens lisibles par machine.</p></div>
+      <div class="doc" id="doc2" style="right:2%;bottom:6%"><span class="stamp" id="st2">obligation</span><h3>Règlement (UE) 2024/1689 · AI Act, art.&nbsp;53</h3><div class="rule"></div><p>Les fournisseurs de modèles d'IA à usage général doivent avoir une politique de respect du droit d'auteur et publier un résumé suffisamment détaillé des contenus d'entraînement.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= PARTIE 2 ================= -->
+<section class="drill" data-from="#f2b134" data-to="#c4502f" id="d2"><div class="dt"><p class="dn">Partie 2</p><h2 class="disp">Trier, filtrer, nettoyer</h2></div></section>
+<section class="scene pin s2 dark" id="s2" data-chap="2 · Trier, filtrer, nettoyer" data-hc="#ffffff">
+  <div class="beat" data-beat="cube">
+    <div class="txt">
+      <p class="kick">2 · Trier, filtrer, nettoyer</p>
+      <h2 class="disp">45 To de pages web, ramenés à 570 Go.</h2>
+      <p>Le web brut est plein de publicités, de menus de navigation, de textes incomplets et de copies du même article. Pour GPT-3, les 45 To de texte compressé issus de Common Crawl ont été réduits à 570 Go après filtrage <a class="src" href="#ref1">[1]</a>.</p>
+    </div>
+    <div class="vis"><svg class="svgfill" id="cube" aria-label="Volume avant et après filtrage"></svg>
+      <div style="position:absolute;left:0;top:0"><div class="num" id="cubeN">45 To</div><div class="lbl" id="cubeL">texte compressé brut</div></div>
+    </div>
+  </div>
+  <div class="beat" data-beat="pipe">
+    <div class="txt">
+      <p class="kick">2 · Trier, filtrer, nettoyer</p>
+      <h2 class="disp">Le tamis, étape par étape.</h2>
+      <p>Le corpus FineWeb rend sa méthode publique&nbsp;: extraire le texte, choisir les langues, écarter les documents de mauvaise qualité, supprimer les doublons <a class="src" href="#ref6">[6]</a>.</p>
+      <p>Un texte répété beaucoup de fois risque d'être mémorisé. Dédupliquer peut réduire d'environ un facteur dix les répétitions exactes de passages d'entraînement <a class="src" href="#ref7">[7]</a>.</p>
+    </div>
+    <div class="vis"><canvas id="cvPipe" aria-label="Documents filtrés étape par étape"></canvas></div>
+  </div>
+  <div class="beat" data-beat="bias">
+    <div class="txt">
+      <p class="kick">2 · Trier, filtrer, nettoyer</p>
+      <h2 class="disp">Qui décide de ce qui est «&nbsp;de qualité&nbsp;»&nbsp;?</h2>
+      <p>Pour nettoyer le corpus C4, des pages contenant certains mots ont été exclues. Des textes en anglais afro-américain ou sur des sujets liés aux personnes LGBTQ+ ont été écartés de manière disproportionnée <a class="src" href="#ref8">[8]</a>.</p>
+      <p>Un texte peut employer un mot jugé offensant pour dénoncer une discrimination. Le filtre ne fait pas toujours la différence.</p>
+    </div>
+    <div class="vis">
+      <div class="blk"><b>liste de mots exclus</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:90%"></i><i style="width:50%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:56%"></i></div>
+      <div class="bcard" id="bc1" style="top:12%">Texte écrit en anglais afro-américain<em>écarté</em></div>
+      <div class="bcard" id="bc2" style="top:40%">Texte sur des sujets liés aux personnes LGBTQ+<em>écarté</em></div>
+      <div class="bcard" id="bc3" style="top:68%">Texte qui dénonce une discrimination<em>écarté</em></div>
+    </div>
+  </div>
+  <div class="beat" data-beat="rare">
+    <div class="txt">
+      <p class="kick">2 · Trier, filtrer, nettoyer</p>
+      <h2 class="disp">Et quand le texte humain viendra à manquer&nbsp;?</h2>
+      <p>Selon Epoch AI, si les tendances se poursuivent, les données textuelles publiques pourraient devenir un facteur limitant entre 2026 et 2032. C'est une projection, pas une date certaine <a class="src" href="#ref9">[9]</a>.</p>
+      <p>Remplacer les données d'origine par des textes générés expose au <em>model collapse</em>&nbsp;: les cas les moins fréquents se perdent peu à peu <a class="src" href="#ref10">[10]</a>.</p>
+    </div>
+    <div class="vis stack">
+      <div class="tline" id="tline"><div class="ax"></div><div class="band" id="band"></div></div>
+      <div class="cv"><canvas id="cvCollapse"></canvas></div>
+      <div class="note">Illustration du principe&nbsp;: chaque génération apprend sur la précédente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTIE 3 ================= -->
+<section class="drill" data-from="#c4502f" data-to="#2f6f5e" id="d3"><div class="dt"><p class="dn">Partie 3</p><h2 class="disp">Le travail humain caché</h2></div></section>
+<section class="scene pin s3 dark" id="s3" data-chap="3 · Le travail humain caché" data-hc="#ffffff">
+  <div class="beat full" data-beat="table">
+    <div class="set">
+      <h2 class="disp m-title">Tout est <span class="auto" id="auto">automatique<span class="strike" id="strike"></span></span>.<span class="serif hand" id="hand">… fait à la main.</span></h2>
+      <div class="g6 people" id="people"></div>
+      <div class="cloth"></div>
+      <div class="g6 laps" id="laps"></div>
+      <div class="g6 roles" id="roles"></div>
+      <div class="mfloor"></div>
+      <p class="mcap">Derrière l'apparente autonomie de l'IA, des «&nbsp;petites mains&nbsp;» classent, étiquettent, créent et filment des données.</p>
+    </div>
+  </div>
+  <div class="beat" data-beat="ab">
+    <div class="txt">
+      <p class="kick">3 · Le travail humain caché</p>
+      <h2 class="disp">Vous aussi, vous l'avez déjà fait.</h2>
+      <p>Le RLHF ajuste un modèle à partir de préférences humaines. Quand ChatGPT génère deux réponses et vous demande laquelle vous préférez, c'est vous qui annotez.</p>
+      <p>Pour une classification fiable et détaillée, OpenAI emploie une quarantaine de prestataires qui classent, créent ou étiquettent du contenu <a class="src" href="#ref11">[11]</a>.</p>
+    </div>
+    <div class="vis" style="height:auto">
+      <div class="abcard">
+        <p><b>Quelle réponse préférez-vous&nbsp;?</b></p>
+        <div class="abrow"><button type="button" id="abA">Réponse A<i></i><i style="width:70%"></i></button><button type="button" id="abB">Réponse B<i></i><i style="width:55%"></i></button></div>
+        <div class="abmsg" id="abMsg"></div>
+      </div>
+      <div class="heads" id="heads" aria-label="Une quarantaine de prestataires"></div>
+      <p class="note" id="headsL">une quarantaine de prestataires <a class="src" href="#ref11">[11]</a></p>
+    </div>
+  </div>
+  <div class="beat" data-beat="pay">
+    <div class="txt">
+      <p class="kick">3 · Le travail humain caché</p>
+      <h2 class="disp">Répétitif, exposé, mal payé.</h2>
+      <p>Au Kenya, des employés du sous-traitant Sama ont travaillé pour OpenAI sur des textes particulièrement violents. En février 2022, Sama a aussi collecté des images violentes ou sexuelles pour un projet pilote <a class="src" href="#ref12">[12]</a>.</p>
+      <p class="note">Le cas Sama est documenté, pas représentatif de tout le secteur. L'enquête de l'OIT porte sur 3&nbsp;500 travailleurs de plateformes de microtravail <a class="src" href="#ref13">[13]</a>.</p>
+    </div>
+    <div class="vis stack" style="justify-content:center">
+      <div class="pay">
+        <div class="prow"><div class="pl">Sama, Kenya · rémunération nette <a class="src" href="#ref12">[12]</a></div><div class="ptrack"><div class="pbar" id="pb1"></div></div><div class="pval" id="pv1">0 $/h</div></div>
+        <div class="prow"><div class="pl">OIT · moyenne par heure de travail payée <a class="src" href="#ref13">[13]</a></div><div class="ptrack"><div class="pbar" id="pb2"></div></div><div class="pval" id="pv2">0 $/h</div></div>
+        <div class="prow"><div class="pl">OIT · en comptant le temps passé à chercher des tâches <a class="src" href="#ref13">[13]</a></div><div class="ptrack"><div class="pbar" id="pb3"></div></div><div class="pval" id="pv3">0 $/h</div></div>
+        <div class="paxis"><span>0 $</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 $/h</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="beat" data-beat="geo">
+    <div class="txt">
+      <p class="kick">3 · Le travail humain caché</p>
+      <h2 class="disp">Une géographie de la sous-traitance.</h2>
+      <p>Le travail part souvent loin des entreprises qui le commandent&nbsp;: au Kenya pour OpenAI <a class="src" href="#ref12">[12]</a>, à Madagascar pour des entreprises d'IA françaises <a class="src" href="#ref14">[14]</a>, et à Chennai, en Inde, où des travailleurs se filment pour entraîner des robots <a class="src" href="#ref16">[16]</a>.</p>
+    </div>
+    <div class="vis"><canvas id="cvGeo" aria-label="Carte de la sous-traitance"></canvas></div>
+  </div>
+  <div class="beat" data-beat="cam">
+    <div class="txt">
+      <p class="kick">3 · Le travail humain caché</p>
+      <h2 class="disp">Se filmer chez soi pour apprendre aux robots.</h2>
+      <p>En robotique humanoïde, des travailleurs sont payés pour filmer leurs gestes du quotidien avec une caméra fixée sur la tête <a class="src" href="#ref15">[15]</a>. Les clients des robots domestiques sont filmés eux aussi, pour trois raisons&nbsp;:</p>
+    </div>
+    <div class="vis stack" style="justify-content:center">
+      <ol class="reasons" id="reasons">
+        <li><b>1</b><span>Un robot autonome filme en continu pour se repérer dans l'espace.</span></li>
+        <li><b>2</b><span>Un robot non autonome est piloté par un téléopérateur à distance, qui voit les images de la maison.</span></li>
+        <li><b>3</b><span>L'entreprise conserve cartes et images du logement pour améliorer ce robot et les autres.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTIE 4 ================= -->
+<section class="drill" data-from="#2f6f5e" data-to="#0e1014" id="d4"><div class="dt"><p class="dn">Partie 4</p><h2 class="disp">Les infrastructures de calcul</h2></div></section>
+<section class="scene pin s4 dark" id="s4" data-chap="4 · Les infrastructures de calcul" data-hc="#ffffff" data-bg="mach">
+  <div class="bg">
+    <div class="corr" id="corr"><div class="world" id="world"></div></div>
+    <div class="fog" id="fog"></div>
+    <canvas class="globe" id="cvGlobe" aria-label="Globe des 91 centres de données de l'extraction Wikidata"></canvas>
+    <div class="flash" id="flash"></div>
+    <div class="scrim"></div>
+  </div>
+  <div class="beat" data-beat="m1">
+    <div class="txt">
+      <p class="kick">4 · Les infrastructures de calcul</p>
+      <h2 class="disp">Puis viennent les machines.</h2>
+      <p>Les données sont stockées et traitées sur des serveurs, réunis dans des centres de données qui demandent de l'électricité, de bonnes connexions réseau et du refroidissement.</p>
+      <p class="lbl" style="margin-top:14px">Part de la consommation électrique mondiale des centres de données, 2024, estimation <a class="src" href="#ref17">[17]</a></p>
+      <div class="share"><i id="sh1" style="background:#ff4a1c"></i><i id="sh2" style="background:#ffb38f"></i><i id="sh3" style="background:#4cb3e6"></i></div>
+      <div class="legend2"><span><b style="background:#ff4a1c"></b>États-Unis · <span id="sh1v">0</span>&nbsp;%</span><span><b style="background:#ffb38f"></b>Chine · <span id="sh2v">0</span>&nbsp;%</span><span><b style="background:#4cb3e6"></b>Europe · <span id="sh3v">0</span>&nbsp;%</span></div>
+    </div>
+    <div></div>
+  </div>
+  <div class="beat" data-beat="m2">
+    <div class="txt">
+      <p class="kick">4 · Les infrastructures de calcul · notre carte</p>
+      <h2 class="disp">91 centres, 21 pays.</h2>
+      <p>Notre requête SPARQL sur Wikidata (licence CC0, extraction du 7 décembre 2026) récupère les centres de données et leurs sous-types qui ont des coordonnées <a class="src" href="#ref19">[19]</a>. Trois zones ressortent&nbsp;: l'Europe de l'Ouest, l'est des États-Unis, la côte est de la Chine.</p>
+      <div class="cbars" id="cbars"></div>
+      <p class="note" style="margin-top:10px">Aucun centre en Inde dans l'extraction, un seul en Afrique (Nigeria).</p>
+    </div>
+    <div></div>
+  </div>
+  <div class="beat" data-beat="m3">
+    <div class="txt">
+      <p class="kick">4 · Les infrastructures de calcul · lecture</p>
+      <h2 class="disp">Ce qui est documenté, pas ce qui existe.</h2>
+      <div class="stats">
+        <div><b id="k1">0</b><span>éléments au moins déclarés comme centres de données</span></div>
+        <div><b id="k2">0</b><span>des 91 centres avec un type très général</span></div>
+        <div><b id="k3">0</b><span>avec un propriétaire renseigné, en blanc sur le globe</span></div>
+        <div><b id="k4">0</b><span>seul classé «&nbsp;centre de données IA&nbsp;»</span></div>
+      </div>
+      <p class="hide-sm">Synergy Research recense 1&nbsp;297 centres hyperscale au 3<sup>e</sup> trimestre 2025&nbsp;: Amazon, Microsoft et Google en détiennent 58&nbsp;% de la capacité, et les États-Unis plus de la moitié <a class="src" href="#ref18">[18]</a>. Sur notre carte, l'Allemagne devance pourtant les États-Unis.</p>
+      <div class="owners hide-sm" id="owners"></div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- ================= PARTIE 5 ================= -->
+<section class="drill" data-from="#0e1014" data-to="#0a1822" id="d5"><div class="dt"><p class="dn">Partie 5</p><h2 class="disp">Énergie et eau</h2></div></section>
+<section class="scene pin s5 dark" id="s5" data-chap="5 · Énergie et eau" data-hc="#ffffff">
+  <div class="beat" data-beat="iea">
+    <div class="txt">
+      <p class="kick">5 · Énergie et eau</p>
+      <h2 class="disp">Plus qu'un doublement d'ici 2030.</h2>
+      <p>Dans le scénario de référence de l'AIE, la consommation électrique des centres de données fait plus que doubler entre 2024 et 2030. Les serveurs accélérés, surtout liés à l'IA, représentent presque la moitié de la hausse <a class="src" href="#ref17">[17]</a>.</p>
+      <p class="note">Ces chiffres portent sur tous les centres de données, pas seulement sur les modèles génératifs.</p>
+    </div>
+    <div class="vis stack" style="justify-content:center">
+      <div class="lbl">Consommation électrique mondiale des centres de données (TWh par an) <a class="src" href="#ref17">[17]</a></div>
+      <div class="ebars">
+        <div class="erow"><div class="el">2024 · estimation</div><div class="etrack"><div class="ebar" id="eb1"><b id="eb1v">0</b></div></div></div>
+        <div class="erow"><div class="el">2030 · projection</div><div class="etrack"><div class="ebar proj" id="eb2"><b id="eb2v">0</b></div></div></div>
+        <div class="eaxis"><span>0</span><span>250</span><span>500</span><span>750</span><span>1 000 TWh</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="beat" data-beat="bloom">
+    <div class="txt">
+      <p class="kick">5 · Énergie et eau · l'entraînement</p>
+      <h2 class="disp">Un même modèle, deux bilans.</h2>
+      <p>BLOOM a été entraîné en France sur le supercalculateur Jean Zay. Ses auteurs rapportent une consommation d'environ 433 MWh <a class="src" href="#ref20">[20]</a>.</p>
+      <p class="note">Le mix électrique français explique en partie des émissions relativement faibles pour cette quantité d'électricité.</p>
+    </div>
+    <div class="vis stack" style="justify-content:center">
+      <div><div class="num" id="bmN">0 MWh</div><div class="lbl">consommés pendant l'entraînement de BLOOM</div></div>
+      <div style="margin-top:18px"><div class="num" id="bcN">0 t</div><div class="lbl" id="bcL">de CO₂-équivalent, électricité de l'entraînement</div></div>
+      <div class="co2"><i class="a" id="co2a"></i><i class="b" id="co2b"></i></div>
+      <div class="callout" id="bcC" style="opacity:0">+ fabrication du matériel et consommation des serveurs inactifs, notamment&nbsp;: le bilan passe de 24,7 à 50,5 tonnes. Sans le même périmètre, deux chiffres ne décrivent pas la même chose.</div>
+    </div>
+  </div>
+  <div class="beat" data-beat="drop">
+    <div class="txt">
+      <p class="kick">5 · Énergie et eau · l'utilisation</p>
+      <h2 class="disp">Une requête&nbsp;: 0,24 Wh et 0,26 mL d'eau.</h2>
+      <p>C'est la consommation médiane publiée par Google en 2025 pour une requête texte à Gemini, accompagnée d'une consommation directe d'eau <a class="src" href="#ref21">[21]</a>.</p>
+      <p class="note">Mesures de l'entreprise sur son propre service&nbsp;: elles ne s'appliquent ni à toutes les IA, ni à toutes les requêtes.</p>
+    </div>
+    <div class="vis"><svg class="svgfill" id="dropSvg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-label="Une goutte, une requête"></svg></div>
+  </div>
+  <div class="beat" data-beat="tank">
+    <div class="txt">
+      <p class="kick">5 · Énergie et eau · le refroidissement</p>
+      <h2 class="disp">Environ 700&nbsp;000 litres d'eau douce.</h2>
+      <p>Selon une étude, l'entraînement de GPT-3 dans les centres de Microsoft aux États-Unis aurait pu entraîner l'évaporation d'environ 700&nbsp;000 litres d'eau douce, directement sur les sites <a class="src" href="#ref22">[22]</a>.</p>
+      <p class="note">C'est une estimation, pas un relevé. Le lieu compte beaucoup, surtout si l'eau locale est déjà sous pression.</p>
+    </div>
+    <div class="vis"><svg class="svgfill" id="tankSvg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet" aria-label="Réservoir de 700 000 litres"></svg>
+      <div style="position:absolute;left:0;top:0"><div class="num" id="tankN">0 L</div><div class="lbl">évaporés, estimation</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTIE 6 ================= -->
+<section class="drill" data-from="#0a1822" data-to="#0b0807" id="d6"><div class="dt"><p class="dn">Partie 6</p><h2 class="disp">Matières premières et matériel</h2></div></section>
+<section class="scene pin s6 dark" id="s6" data-chap="6 · Matières premières et matériel" data-hc="#ffffff">
+  <div class="beat" data-beat="gpu">
+    <div class="txt">
+      <p class="kick">6 · Matières premières et matériel</p>
+      <h2 class="disp">Jusqu'à 16&nbsp;000 GPU en parallèle.</h2>
+      <p>C'est ce que Meta indique avoir utilisé pour entraîner la plus grande version de Llama 3&nbsp;: environ 16&nbsp;000 GPU H100 <a class="src" href="#ref2">[2]</a>. Même «&nbsp;dans le cloud&nbsp;», les équipements sont bien physiques. Kate Crawford lie cette industrie à l'exploitation des ressources naturelles <a class="src" href="#ref23">[23]</a>.</p>
+    </div>
+    <div class="vis stack">
+      <div><div class="num" id="gpuN">0</div><div class="lbl">GPU H100 · 1 point = 1 GPU</div></div>
+      <div class="cv"><canvas id="cvGpu"></canvas></div>
+    </div>
+  </div>
+  <div class="beat" data-beat="chain">
+    <div class="txt">
+      <p class="kick">6 · Matières premières et matériel</p>
+      <h2 class="disp">Une chaîne très concentrée.</h2>
+      <p>Plusieurs entreprises spécialisées interviennent&nbsp;: Nvidia conçoit des puces, TSMC en fabrique, ASML fournit les machines de lithographie des procédés les plus avancés.</p>
+      <p class="note">Estimation industrielle portant sur 2019&nbsp;: le chiffre est ancien, mais il illustre la concentration à cette date <a class="src" href="#ref24">[24]</a>.</p>
+    </div>
+    <div class="vis stack" style="justify-content:center">
+      <div class="chain"><div class="node" id="n1"><b>Nvidia</b><span>conçoit</span></div><div class="node" id="n2"><b>TSMC</b><span>fabrique</span></div><div class="node" id="n3"><b>ASML</b><span>machines de lithographie</span></div></div>
+      <div class="ring" id="ringTw"></div>
+    </div>
+  </div>
+  <div class="beat" data-beat="min">
+    <div class="txt">
+      <p class="kick">6 · Matières premières et matériel</p>
+      <h2 class="disp">Sous les puces, des minerais.</h2>
+      <p>La production des équipements dépend de métaux comme le cuivre, l'or ou le gallium. Le cobalt intervient dans certaines batteries d'alimentation de secours. Selon les estimations de l'USGS pour 2023 <a class="src" href="#ref25">[25]</a>&nbsp;:</p>
+      <p class="note">Ces ressources servent bien d'autres secteurs que l'IA&nbsp;: on ne peut pas isoler la part qui lui est due.</p>
+    </div>
+    <div class="vis stack" style="justify-content:center">
+      <div class="rings"><div class="ring" id="ringGa"></div><div class="ring" id="ringCo"></div></div>
+      <div class="minerals"><span>cuivre</span><span>or</span><span>gallium</span><span>cobalt</span></div>
+    </div>
+  </div>
+  <div class="beat" data-beat="waste">
+    <div class="txt">
+      <p class="kick">6 · Matières premières et matériel</p>
+      <h2 class="disp">Et après&nbsp;?</h2>
+      <p>En 2022, 62 millions de tonnes de déchets électroniques&nbsp;; seuls 22,3&nbsp;% sont documentés comme correctement collectés et recyclés <a class="src" href="#ref26">[26]</a>.</p>
+      <p>L'IA générative pourrait produire entre 1,2 et 5 millions de tonnes de déchets électroniques cumulés entre 2020 et 2030, selon les scénarios <a class="src" href="#ref27">[27]</a>.</p>
+      <p class="note">Prolonger l'usage des serveurs et réemployer les équipements sont des pistes, en plus de réduire la consommation électrique.</p>
+    </div>
+    <div class="vis stack" style="justify-content:center">
+      <div><div class="num" id="wN">0 Mt</div><div class="lbl">de déchets électroniques en 2022 · 1 case = 1&nbsp;%</div></div>
+      <div class="wgrid" id="wgrid"></div>
+      <div class="lbl" style="margin-top:8px"><span id="wP">0</span>&nbsp;% documentés comme correctement collectés et recyclés</div>
+      <div style="margin-top:16px" class="lbl">IA générative, déchets cumulés 2020–2030 (scénarios) <a class="src" href="#ref27">[27]</a></div>
+      <div class="wrange"><s id="wr"></s></div>
+      <div class="eaxis"><span>0</span><span>1,2 Mt</span><span>5 Mt</span><span>6 Mt</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONCLUSION ================= -->
+<section class="concl" id="concl" data-chap="Conclusion" data-hc="#15110e">
+  <h2 class="disp">Remonter à la surface<span class="caret"></span></h2>
+  <div class="ccols">
+    <p>Les données d'entraînement ne sont pas une ressource disponible sans effort ni coût. Elles sont collectées, sélectionnées, parfois annotées, puis traitées sur des machines qui consomment de l'électricité et des ressources pour leur fabrication.</p>
+    <p>Un problème revient dans tout le dossier&nbsp;: le manque d'informations. Notre carte renseigne autant sur les lacunes de Wikidata que sur les centres de données, et les consommations annoncées se comparent mal, faute de périmètres et de méthodes communs.</p>
+    <p>Des données plus détaillées sur les corpus, les conditions de travail et les consommations permettraient de mieux évaluer ces systèmes. L'AI Act va dans ce sens <a class="src" href="#ref5">[5]</a>, sans régler toutes les questions de transparence.</p>
+  </div>
+  <button class="rw-btn" id="rw2" type="button">↺ Rembobiner jusqu'à la réponse</button>
+  <p class="note">Georges Abolin · Nadège Berthoix · Pacôme Chataigner · Augustin Coppens · Raphael Davin · Anas Tber · encadrant&nbsp;: Stéphane Derrode</p>
+</section>
+<section class="biblio" id="biblio">
+  <h2 class="disp">Bibliographie</h2>
+  <ol id="refs"></ol>
+</section>
+</main>
+<footer>Site compagnon du dossier de synthèse «&nbsp;IA générative&nbsp;: données d'entraînement, travail humain et coûts matériels&nbsp;» (Centrale Lyon, MOD Big Data, décembre 2026). Contenu issu du rapport. Carte&nbsp;: extraction Wikidata du 7 décembre 2026 (CC0), continents Natural Earth (domaine public). Site conçu avec l'aide d'une IA générative (Claude).</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const LAND=[-542,-728,-542,-696,-523,-744,-523,-713,-504,-727,-504,-697,-485,-739,-485,-710,-485,-682,-466,-749,-466,-722,-466,-694,-466,1684,-447,-731,-447,-704,-447,-677,-447,1702,-428,-738,-428,-712,-428,-687,-428,-661,-428,1463,-428,1722,-409,-719,-409,-694,-409,-669,-409,-644,-390,-724,-390,-700,-390,-675,-390,-651,-390,-626,-390,1745,-390,1769,-371,-728,-371,-704,-371,-680,-371,-657,-371,-633,-371,-609,-371,-585,-371,1416,-371,1440,-371,1464,-371,1487,-371,1749,-352,-707,-352,-684,-352,-661,-352,-637,-352,-614,-352,-591,-352,1385,-352,1409,-352,1432,-352,1455,-352,1478,-352,1502,-352,1734,-333,-709,-333,-686,-333,-663,-333,-641,-333,-618,-333,-595,-333,-572,-333,-550,-333,200,-333,223,-333,246,-333,269,-333,1178,-333,1201,-333,1223,-333,1360,-333,1383,-333,1405,-333,1428,-333,1451,-333,1473,-333,1496,-314,-709,-314,-687,-314,-665,-314,-642,-314,-620,-314,-598,-314,-576,-314,-553,-314,-531,-314,181,-314,203,-314,226,-314,248,-314,270,-314,292,-314,1161,-314,1183,-314,1205,-314,1227,-314,1250,-314,1272,-314,1294,-314,1316,-314,1339,-314,1361,-314,1383,-314,1405,-314,1428,-314,1450,-314,1472,-314,1494,-314,1517,-295,-708,-295,-687,-295,-665,-295,-643,-295,-621,-295,-599,-295,-578,-295,-556,-295,-534,-295,-512,-295,187,-295,208,-295,230,-295,252,-295,274,-295,296,-295,1169,-295,1191,-295,1213,-295,1234,-295,1256,-295,1278,-295,1300,-295,1322,-295,1344,-295,1365,-295,1387,-295,1409,-295,1431,-295,1453,-295,1475,-295,1496,-295,1518,-276,-707,-276,-685,-276,-664,-276,-642,-276,-621,-276,-599,-276,-578,-276,-556,-276,-535,-276,-514,-276,-492,-276,172,-276,194,-276,215,-276,237,-276,258,-276,280,-276,301,-276,323,-276,1159,-276,1180,-276,1202,-276,1223,-276,1244,-276,1266,-276,1287,-276,1309,-276,1330,-276,1352,-276,1373,-276,1395,-276,1416,-276,1437,-276,1459,-276,1480,-276,1502,-276,1523,-257,-704,-257,-682,-257,-661,-257,-640,-257,-619,-257,-598,-257,-577,-257,-556,-257,-535,-257,-514,-257,-493,-257,161,-257,182,-257,203,-257,224,-257,245,-257,266,-257,288,-257,309,-257,1152,-257,1173,-257,1194,-257,1215,-257,1236,-257,1257,-257,1279,-257,1300,-257,1321,-257,1342,-257,1363,-257,1384,-257,1405,-257,1426,-257,1447,-257,1468,-257,1489,-257,1510,-238,-699,-238,-679,-238,-658,-238,-637,-238,-616,-238,-596,-238,-575,-238,-554,-238,-533,-238,-513,-238,-492,-238,-471,-238,152,-238,173,-238,194,-238,214,-238,235,-238,256,-238,277,-238,297,-238,318,-238,339,-238,443,-238,463,-238,1149,-238,1170,-238,1190,-238,1211,-238,1232,-238,1253,-238,1273,-238,1294,-238,1315,-238,1336,-238,1356,-238,1377,-238,1398,-238,1419,-238,1439,-238,1460,-238,1481,-238,1502,-219,-694,-219,-674,-219,-653,-219,-633,-219,-612,-219,-592,-219,-571,-219,-551,-219,-530,-219,-510,-219,-489,-219,-469,-219,-448,-219,-428,-219,145,-219,166,-219,186,-219,207,-219,227,-219,248,-219,268,-219,289,-219,309,-219,330,-219,350,-219,453,-219,473,-219,1149,-219,1169,-219,1190,-219,1210,-219,1231,-219,1251,-219,1272,-219,1292,-219,1313,-219,1333,-219,1354,-219,1374,-219,1395,-219,1415,-219,1435,-219,1456,-219,1476,-219,1661,-200,-688,-200,-668,-200,-647,-200,-627,-200,-607,-200,-587,-200,-567,-200,-546,-200,-526,-200,-506,-200,-486,-200,-466,-200,-445,-200,-425,-200,-405,-200,141,-200,161,-200,181,-200,202,-200,222,-200,242,-200,262,-200,283,-200,303,-200,323,-200,343,-200,444,-200,465,-200,485,-200,1192,-200,1213,-200,1233,-200,1253,-200,1273,-200,1294,-200,1314,-200,1334,-200,1354,-200,1374,-200,1395,-200,1415,-200,1435,-200,1455,-200,1476,-181,-701,-181,-681,-181,-661,-181,-641,-181,-621,-181,-601,-181,-581,-181,-561,-181,-541,-181,-521,-181,-501,-181,-481,-181,-461,-181,-441,-181,-421,-181,-401,-181,119,-181,139,-181,159,-181,179,-181,199,-181,219,-181,239,-181,259,-181,279,-181,299,-181,319,-181,339,-181,359,-181,459,-181,479,-181,1238,-181,1258,-181,1278,-181,1298,-181,1318,-181,1338,-181,1358,-181,1378,-181,1398,-181,1418,-181,1438,-181,1458,-181,1778,-162,-1800,-162,-732,-162,-712,-162,-692,-162,-672,-162,-652,-162,-633,-162,-613,-162,-593,-162,-573,-162,-554,-162,-534,-162,-514,-162,-494,-162,-474,-162,-455,-162,-435,-162,-415,-162,-395,-162,119,-162,139,-162,159,-162,179,-162,198,-162,218,-162,238,-162,258,-162,277,-162,297,-162,317,-162,337,-162,357,-162,376,-162,396,-162,456,-162,475,-162,495,-162,1247,-162,1267,-162,1287,-162,1306,-162,1326,-162,1346,-162,1366,-162,1425,-162,1445,-143,-761,-143,-741,-143,-722,-143,-702,-143,-682,-143,-663,-143,-643,-143,-624,-143,-604,-143,-584,-143,-565,-143,-545,-143,-526,-143,-506,-143,-486,-143,-467,-143,-447,-143,-427,-143,-408,-143,141,-143,161,-143,180,-143,200,-143,220,-143,239,-143,259,-143,278,-143,298,-143,318,-143,337,-143,357,-143,376,-143,396,-143,494,-143,1259,-143,1298,-143,1318,-143,1337,-143,1357,-143,1435,-124,-769,-124,-749,-124,-730,-124,-711,-124,-691,-124,-672,-124,-652,-124,-633,-124,-613,-124,-594,-124,-574,-124,-555,-124,-536,-124,-516,-124,-497,-124,-477,-124,-458,-124,-438,-124,-419,-124,-399,-124,-380,-124,145,-124,165,-124,184,-124,204,-124,223,-124,243,-124,262,-124,282,-124,301,-124,320,-124,340,-124,359,-124,379,-124,398,-124,1313,-124,1332,-124,1352,-124,1429,-105,-776,-105,-757,-105,-737,-105,-718,-105,-699,-105,-679,-105,-660,-105,-641,-105,-621,-105,-602,-105,-583,-105,-563,-105,-544,-105,-525,-105,-505,-105,-486,-105,-467,-105,-447,-105,-428,-105,-409,-105,-389,-105,-370,-105,152,-105,171,-105,190,-105,210,-105,229,-105,248,-105,268,-105,287,-105,306,-105,326,-105,345,-105,364,-105,384,-105,403,-105,1504,-105,1620,-86,-782,-86,-762,-86,-743,-86,-724,-86,-705,-86,-685,-86,-666,-86,-647,-86,-628,-86,-609,-86,-589,-86,-570,-86,-551,-86,-532,-86,-513,-86,-493,-86,-474,-86,-455,-86,-436,-86,-416,-86,-397,-86,-378,-86,-359,-86,141,-86,160,-86,179,-86,198,-86,218,-86,237,-86,256,-86,275,-86,295,-86,314,-86,333,-86,352,-86,371,-86,391,-86,1178,-86,1217,-86,1255,-86,1409,-86,1428,-86,1467,-67,-786,-67,-767,-67,-748,-67,-729,-67,-710,-67,-690,-67,-671,-67,-652,-67,-633,-67,-614,-67,-595,-67,-576,-67,-557,-67,-537,-67,-518,-67,-499,-67,-480,-67,-461,-67,-442,-67,-423,-67,-403,-67,-384,-67,-365,-67,132,-67,151,-67,170,-67,190,-67,209,-67,228,-67,247,-67,266,-67,285,-67,304,-67,324,-67,343,-67,362,-67,381,-67,1070,-67,1108,-67,1395,-67,1414,-67,1433,-67,1452,-67,1471,-48,-809,-48,-789,-48,-770,-48,-751,-48,-732,-48,-713,-48,-694,-48,-675,-48,-656,-48,-637,-48,-618,-48,-599,-48,-580,-48,-561,-48,-542,-48,-523,-48,-503,-48,-484,-48,-465,-48,-446,-48,-427,-48,-408,-48,-389,-48,126,-48,145,-48,164,-48,183,-48,202,-48,221,-48,240,-48,259,-48,278,-48,297,-48,316,-48,335,-48,355,-48,374,-48,1041,-48,1232,-48,1384,-48,1403,-48,1422,-48,1441,-48,1518,-29,-792,-29,-773,-29,-754,-29,-735,-29,-716,-29,-697,-29,-678,-29,-659,-29,-640,-29,-620,-29,-601,-29,-582,-29,-563,-29,-544,-29,-525,-29,-506,-29,-487,-29,-468,-29,-449,-29,-430,-29,102,-29,121,-29,140,-29,160,-29,179,-29,198,-29,217,-29,236,-29,255,-29,274,-29,293,-29,312,-29,331,-29,350,-29,369,-29,388,-29,1016,-29,1035,-29,1054,-29,1111,-29,1130,-29,1149,-29,1282,-29,1339,-29,1377,-29,1396,-29,1415,-10,-793,-10,-774,-10,-755,-10,-736,-10,-717,-10,-698,-10,-679,-10,-660,-10,-641,-10,-622,-10,-603,-10,-584,-10,-565,-10,-546,-10,-527,-10,-508,-10,-489,-10,-470,-10,100,-10,119,-10,138,-10,157,-10,176,-10,195,-10,214,-10,233,-10,252,-10,271,-10,290,-10,309,-10,328,-10,347,-10,366,-10,385,-10,404,-10,1012,-10,1031,-10,1107,-10,1126,-10,1145,-10,1164,-10,1202,-10,1221,-10,1316,-10,1335,9,-793,9,-774,9,-755,9,-736,9,-717,9,-698,9,-679,9,-660,9,-641,9,-622,9,-603,9,-584,9,-565,9,-546,9,-527,9,-508,9,100,9,119,9,138,9,157,9,176,9,195,9,214,9,233,9,252,9,271,9,290,9,309,9,328,9,347,9,366,9,385,9,404,9,423,9,993,9,1012,9,1107,9,1126,9,1145,9,1164,9,1183,9,1221,9,1240,9,1278,28,-773,28,-754,28,-735,28,-716,28,-697,28,-678,28,-659,28,-640,28,-621,28,-602,28,-583,28,-564,28,-545,28,-525,28,102,28,121,28,140,28,159,28,178,28,197,28,216,28,235,28,254,28,273,28,292,28,312,28,331,28,350,28,369,28,388,28,407,28,426,28,445,28,464,28,977,28,996,28,1015,28,1034,28,1129,28,1149,28,1168,47,-771,47,-751,47,-732,47,-713,47,-694,47,-675,47,-656,47,-637,47,-618,47,-599,47,-580,47,-561,47,-542,47,-523,47,-84,47,68,47,87,47,106,47,125,47,145,47,164,47,183,47,202,47,221,47,240,47,259,47,278,47,297,47,316,47,335,47,354,47,373,47,392,47,411,47,431,47,450,47,469,47,964,47,1021,47,1155,47,1174,66,-767,66,-748,66,-729,66,-710,66,-691,66,-672,66,-652,66,-633,66,-614,66,-595,66,-98,66,-79,66,-59,66,-40,66,-21,66,-2,66,17,66,36,66,55,66,74,66,94,66,113,66,132,66,151,66,170,66,189,66,208,66,227,66,247,66,266,66,285,66,304,66,323,66,342,66,361,66,380,66,400,66,419,66,438,66,457,66,476,66,801,66,1012,66,1241,85,-820,85,-801,85,-782,85,-763,85,-743,85,-724,85,-705,85,-686,85,-667,85,-647,85,-628,85,-609,85,-129,85,-109,85,-90,85,-71,85,-52,85,-33,85,-13,85,6,85,25,85,44,85,63,85,83,85,102,85,121,85,140,85,160,85,179,85,198,85,217,85,236,85,256,85,275,85,294,85,313,85,332,85,352,85,371,85,390,85,409,85,428,85,448,85,467,85,486,85,774,85,813,85,986,85,1235,85,1255,104,-853,104,-834,104,-738,104,-718,104,-699,104,-680,104,-660,104,-641,104,-139,104,-119,104,-100,104,-81,104,-61,104,-42,104,-23,104,-3,104,16,104,35,104,54,104,74,104,93,104,112,104,132,104,151,104,170,104,190,104,209,104,228,104,248,104,267,104,286,104,306,104,325,104,344,104,364,104,383,104,402,104,421,104,441,104,460,104,479,104,499,104,769,104,789,104,1059,104,1194,104,1233,104,1252,123,-867,123,-847,123,-167,123,-147,123,-128,123,-108,123,-89,123,-69,123,-50,123,-30,123,-11,123,9,123,28,123,47,123,67,123,86,123,106,123,125,123,145,123,164,123,184,123,203,123,222,123,242,123,261,123,281,123,300,123,320,123,339,123,359,123,378,123,397,123,417,123,767,123,786,123,1039,123,1059,123,1078,123,1253,142,-898,142,-879,142,-859,142,-840,142,-154,142,-134,142,-115,142,-95,142,-75,142,-56,142,-36,142,-17,142,3,142,23,142,42,142,62,142,81,142,101,142,121,142,140,142,160,142,179,142,199,142,219,142,238,142,258,142,277,142,297,142,317,142,336,142,356,142,375,142,395,142,434,142,454,142,473,142,748,142,767,142,787,142,983,142,1003,142,1022,142,1042,142,1061,142,1081,142,1218,161,-969,161,-930,161,-910,161,-890,161,-159,161,-139,161,-119,161,-99,161,-80,161,-60,161,-40,161,-20,161,0,161,19,161,39,161,59,161,79,161,98,161,118,161,138,161,158,161,178,161,197,161,217,161,237,161,257,161,276,161,296,161,316,161,336,161,356,161,375,161,435,161,454,161,474,161,494,161,514,161,751,161,771,161,791,161,810,161,949,161,988,161,1008,161,1028,161,1048,161,1067,161,1206,180,-1021,180,-1001,180,-981,180,-961,180,-941,180,-921,180,-901,180,-661,180,-142,180,-122,180,-102,180,-82,180,-62,180,-42,180,-22,180,-2,180,18,180,38,180,58,180,78,180,98,180,118,180,138,180,158,180,178,180,198,180,218,180,238,180,258,180,278,180,298,180,318,180,338,180,358,180,378,180,418,180,438,180,457,180,477,180,497,180,517,180,537,180,557,180,737,180,757,180,777,180,797,180,817,180,957,180,977,180,997,180,1017,180,1037,180,1057,180,1217,199,-1558,199,-1052,199,-1032,199,-1012,199,-992,199,-972,199,-891,199,-143,199,-123,199,-103,199,-82,199,-62,199,-42,199,-22,199,-2,199,19,199,39,199,59,199,79,199,99,199,120,199,140,199,160,199,180,199,200,199,221,199,241,199,261,199,281,199,301,199,322,199,342,199,362,199,423,199,443,199,463,199,483,199,504,199,524,199,544,199,564,199,746,199,766,199,786,199,807,199,827,199,847,199,948,199,968,199,989,199,1009,199,1029,199,1049,218,-1043,218,-1022,218,-1002,218,-981,218,-797,218,-777,218,-163,218,-142,218,-122,218,-102,218,-81,218,-61,218,-40,218,-20,218,1,218,21,218,42,218,62,218,83,218,103,218,124,218,144,218,164,218,185,218,205,218,226,218,246,218,267,218,287,218,308,218,328,218,349,218,369,218,410,218,431,218,451,218,471,218,492,218,512,218,533,218,553,218,574,218,594,218,697,218,717,218,737,218,758,218,778,218,799,218,819,218,840,218,860,218,881,218,922,218,942,218,963,218,983,218,1003,218,1024,218,1044,218,1065,218,1085,218,1106,237,-1053,237,-1032,237,-1011,237,-991,237,-140,237,-119,237,-98,237,-78,237,-57,237,-36,237,-15,237,5,237,26,237,47,237,68,237,88,237,109,237,130,237,151,237,171,237,192,237,213,237,234,237,254,237,275,237,296,237,317,237,337,237,400,237,420,237,441,237,462,237,483,237,503,237,524,237,545,237,566,237,690,237,711,237,732,237,752,237,773,237,794,237,815,237,835,237,856,237,877,237,898,237,918,237,939,237,960,237,981,237,1001,237,1022,237,1043,237,1064,237,1084,237,1105,237,1126,237,1147,237,1167,237,1209,256,-1084,256,-1063,256,-1042,256,-1020,256,-999,256,-978,256,-810,256,-136,256,-115,256,-93,256,-72,256,-51,256,-30,256,-9,256,12,256,33,256,54,256,75,256,96,256,117,256,138,256,159,256,180,256,201,256,223,256,244,256,265,256,286,256,307,256,328,256,370,256,391,256,412,256,433,256,454,256,475,256,496,256,560,256,602,256,623,256,644,256,665,256,686,256,707,256,728,256,749,256,770,256,791,256,812,256,834,256,855,256,876,256,897,256,918,256,939,256,960,256,981,256,1002,256,1023,256,1044,256,1065,256,1086,256,1107,256,1128,256,1150,256,1171,256,1192,275,-1136,275,-1093,275,-1072,275,-1050,275,-1029,275,-1007,275,-986,275,-815,275,-129,275,-108,275,-86,275,-65,275,-44,275,-22,275,-1,275,21,275,42,275,64,275,85,275,106,275,128,275,149,275,171,275,192,275,214,275,235,275,256,275,278,275,299,275,321,275,363,275,385,275,406,275,428,275,449,275,471,275,492,275,535,275,556,275,578,275,599,275,620,275,642,275,663,275,685,275,706,275,728,275,749,275,770,275,792,275,813,275,835,275,856,275,878,275,899,275,920,275,942,275,963,275,985,275,1006,275,1027,275,1049,275,1070,275,1092,275,1113,275,1135,275,1156,275,1177,275,1199,294,-1146,294,-1102,294,-1080,294,-1059,294,-1037,294,-1015,294,-993,294,-971,294,-949,294,-906,294,-819,294,-99,294,-77,294,-55,294,-33,294,-12,294,10,294,32,294,54,294,76,294,97,294,119,294,141,294,163,294,185,294,206,294,228,294,250,294,272,294,294,294,315,294,337,294,359,294,381,294,403,294,424,294,446,294,468,294,512,294,534,294,555,294,577,294,599,294,621,294,643,294,664,294,686,294,708,294,730,294,752,294,773,294,795,294,817,294,839,294,861,294,882,294,904,294,926,294,948,294,970,294,992,294,1013,294,1035,294,1057,294,1079,294,1101,294,1122,294,1144,294,1166,294,1188,294,1210,313,-1155,313,-1133,313,-1111,313,-1088,313,-1066,313,-1044,313,-1022,313,-999,313,-977,313,-955,313,-933,313,-911,313,-888,313,-866,313,-844,313,-822,313,-88,313,-66,313,-43,313,-21,313,1,313,23,313,46,313,68,313,90,313,112,313,135,313,157,313,201,313,224,313,246,313,268,313,312,313,357,313,379,313,401,313,424,313,446,313,468,313,490,313,513,313,535,313,557,313,579,313,602,313,624,313,646,313,668,313,690,313,713,313,735,313,757,313,779,313,802,313,824,313,846,313,868,313,891,313,913,313,935,313,957,313,980,313,1002,313,1024,313,1046,313,1068,313,1091,313,1113,313,1135,313,1157,313,1180,313,1202,332,-1164,332,-1142,332,-1119,332,-1096,332,-1073,332,-1051,332,-1028,332,-1005,332,-983,332,-960,332,-937,332,-914,332,-892,332,-869,332,-846,332,-824,332,-801,332,-74,332,-52,332,-29,332,-6,332,17,332,39,332,62,332,85,332,107,332,357,332,380,332,403,332,425,332,448,332,471,332,493,332,516,332,539,332,561,332,584,332,607,332,630,332,652,332,675,332,698,332,720,332,743,332,766,332,789,332,811,332,834,332,857,332,879,332,902,332,925,332,947,332,970,332,993,332,1016,332,1038,332,1061,332,1084,332,1106,332,1129,332,1152,332,1175,332,1197,332,1311,351,-1196,351,-1173,351,-1150,351,-1127,351,-1103,351,-1080,351,-1057,351,-1034,351,-1010,351,-987,351,-964,351,-941,351,-918,351,-894,351,-871,351,-848,351,-825,351,-801,351,-778,351,-58,351,-35,351,-12,351,11,351,35,351,58,351,81,351,104,351,337,351,360,351,383,351,406,351,429,351,453,351,476,351,499,351,522,351,546,351,569,351,592,351,615,351,638,351,662,351,685,351,708,351,731,351,755,351,778,351,801,351,824,351,847,351,871,351,894,351,917,351,940,351,964,351,987,351,1010,351,1033,351,1056,351,1080,351,1103,351,1126,351,1149,351,1173,351,1265,351,1289,351,1335,351,1358,351,1382,370,-1205,370,-1181,370,-1158,370,-1134,370,-1110,370,-1086,370,-1062,370,-1039,370,-1015,370,-991,370,-967,370,-944,370,-920,370,-896,370,-872,370,-848,370,-825,370,-801,370,-777,370,-87,370,-63,370,-39,370,151,370,222,370,294,370,317,370,341,370,365,370,389,370,413,370,436,370,460,370,484,370,555,370,579,370,603,370,627,370,650,370,674,370,698,370,722,370,746,370,769,370,793,370,817,370,841,370,865,370,888,370,912,370,936,370,960,370,983,370,1007,370,1031,370,1055,370,1079,370,1102,370,1126,370,1150,370,1174,370,1198,370,1221,370,1269,370,1293,370,1388,389,-1214,389,-1190,389,-1165,389,-1141,389,-1116,389,-1092,389,-1068,389,-1043,389,-1019,389,-994,389,-970,389,-946,389,-921,389,-897,389,-872,389,-848,389,-823,389,-799,389,-775,389,-91,389,-67,389,-42,389,-18,389,226,389,275,389,300,389,324,389,348,389,373,389,397,389,422,389,446,389,470,389,544,389,568,389,593,389,617,389,641,389,666,389,690,389,715,389,739,389,763,389,788,389,812,389,837,389,861,389,886,389,910,389,934,389,959,389,983,389,1008,389,1032,389,1056,389,1081,389,1105,389,1130,389,1154,389,1252,389,1276,389,1398,408,-1223,408,-1198,408,-1173,408,-1147,408,-1122,408,-1097,408,-1072,408,-1047,408,-1022,408,-997,408,-972,408,-947,408,-922,408,-896,408,-871,408,-846,408,-821,408,-796,408,-771,408,-746,408,-68,408,-43,408,-18,408,7,408,82,408,158,408,208,408,233,408,308,408,333,408,359,408,384,408,409,408,434,408,459,408,484,408,559,408,584,408,610,408,635,408,660,408,685,408,710,408,735,408,760,408,785,408,810,408,835,408,861,408,886,408,911,408,936,408,961,408,986,408,1011,408,1036,408,1061,408,1086,408,1112,408,1137,408,1162,408,1187,408,1212,408,1237,408,1262,408,1287,408,1413,427,-1231,427,-1205,427,-1180,427,-1154,427,-1128,427,-1102,427,-1076,427,-1050,427,-1024,427,-999,427,-973,427,-947,427,-921,427,-895,427,-869,427,-843,427,-818,427,-792,427,-766,427,-740,427,-714,427,-68,427,-42,427,-16,427,10,427,113,427,139,427,191,427,217,427,242,427,268,427,423,427,449,427,475,427,527,427,553,427,579,427,604,427,630,427,656,427,682,427,708,427,734,427,759,427,785,427,811,427,837,427,863,427,889,427,915,427,940,427,966,427,992,427,1018,427,1044,427,1070,427,1096,427,1121,427,1147,427,1173,427,1199,427,1225,427,1251,427,1277,427,1302,427,1406,427,1432,446,-1240,446,-1213,446,-1186,446,-1160,446,-1133,446,-1106,446,-1080,446,-1053,446,-1026,446,-999,446,-973,446,-946,446,-919,446,-893,446,-866,446,-839,446,-813,446,-786,446,-759,446,-733,446,-706,446,-679,446,-653,446,-12,446,15,446,41,446,68,446,95,446,121,446,175,446,201,446,228,446,255,446,281,446,335,446,388,446,415,446,441,446,522,446,548,446,575,446,602,446,628,446,655,446,682,446,708,446,735,446,762,446,788,446,815,446,842,446,868,446,895,446,922,446,948,446,975,446,1002,446,1029,446,1055,446,1082,446,1109,446,1135,446,1162,446,1189,446,1215,446,1242,446,1269,446,1295,446,1322,446,1349,446,1429,465,-1220,465,-1193,465,-1165,465,-1138,465,-1110,465,-1082,465,-1055,465,-1027,465,-1000,465,-972,465,-944,465,-917,465,-889,465,-862,465,-834,465,-806,465,-779,465,-751,465,-724,465,-696,465,-668,465,-641,465,-6,465,22,465,49,465,77,465,105,465,132,465,160,465,187,465,215,465,243,465,270,465,298,465,325,465,353,465,381,465,408,465,436,465,463,465,491,465,546,465,574,465,601,465,629,465,657,465,684,465,712,465,739,465,767,465,795,465,822,465,850,465,877,465,905,465,933,465,960,465,988,465,1015,465,1043,465,1071,465,1098,465,1126,465,1153,465,1181,465,1209,465,1236,465,1264,465,1291,465,1319,465,1347,465,1374,484,-1199,484,-1170,484,-1142,484,-1113,484,-1085,484,-1056,484,-1027,484,-999,484,-970,484,-941,484,-913,484,-884,484,-856,484,-827,484,-798,484,-770,484,-741,484,-713,484,-684,484,-655,484,-569,484,-541,484,-26,484,3,484,32,484,60,484,89,484,117,484,146,484,175,484,203,484,232,484,260,484,289,484,318,484,346,484,375,484,404,484,432,484,461,484,489,484,518,484,547,484,575,484,604,484,632,484,661,484,690,484,718,484,747,484,776,484,804,484,833,484,861,484,890,484,919,484,947,484,976,484,1005,484,1033,484,1062,484,1090,484,1119,484,1148,484,1176,484,1205,484,1233,484,1262,484,1291,484,1319,484,1348,484,1377,503,-1265,503,-1235,503,-1205,503,-1175,503,-1146,503,-1116,503,-1086,503,-1056,503,-1027,503,-997,503,-967,503,-937,503,-908,503,-878,503,-848,503,-818,503,-789,503,-759,503,-729,503,-699,503,-670,503,-640,503,-610,503,14,503,44,503,74,503,104,503,133,503,163,503,193,503,223,503,252,503,282,503,312,503,342,503,371,503,401,503,431,503,461,503,490,503,520,503,550,503,580,503,609,503,639,503,669,503,699,503,728,503,758,503,788,503,818,503,847,503,877,503,907,503,937,503,966,503,996,503,1026,503,1055,503,1085,503,1115,503,1145,503,1174,503,1204,503,1234,503,1264,503,1293,503,1323,503,1353,503,1383,522,-1273,522,-1242,522,-1211,522,-1180,522,-1149,522,-1118,522,-1087,522,-1056,522,-1025,522,-994,522,-963,522,-932,522,-901,522,-870,522,-839,522,-777,522,-746,522,-715,522,-684,522,-653,522,-622,522,-591,522,-560,522,-95,522,-33,522,-2,522,60,522,91,522,122,522,153,522,184,522,215,522,246,522,277,522,308,522,339,522,370,522,401,522,432,522,463,522,494,522,525,522,556,522,587,522,618,522,649,522,680,522,711,522,742,522,773,522,804,522,835,522,866,522,897,522,928,522,959,522,990,522,1021,522,1052,522,1083,522,1114,522,1145,522,1176,522,1207,522,1238,522,1269,522,1300,522,1331,522,1362,522,1393,522,1424,522,1579,541,-1282,541,-1249,541,-1217,541,-1184,541,-1152,541,-1120,541,-1087,541,-1055,541,-1022,541,-990,541,-958,541,-925,541,-893,541,-860,541,-828,541,-763,541,-731,541,-698,541,-666,541,-634,541,-601,541,-83,541,-18,541,177,541,209,541,241,541,274,541,306,541,339,541,371,541,403,541,436,541,468,541,501,541,533,541,565,541,598,541,630,541,663,541,695,541,727,541,760,541,792,541,825,541,857,541,889,541,922,541,954,541,987,541,1019,541,1051,541,1084,541,1116,541,1149,541,1181,541,1213,541,1246,541,1278,541,1311,541,1343,541,1570,541,1602,560,-1596,560,-1290,560,-1256,560,-1222,560,-1188,560,-1154,560,-1120,560,-1086,560,-1052,560,-1019,560,-985,560,-951,560,-917,560,-883,560,-747,560,-713,560,-679,560,-645,560,-611,560,-33,560,137,560,239,560,273,560,307,560,341,560,375,560,409,560,443,560,476,560,510,560,544,560,578,560,612,560,646,560,680,560,714,560,748,560,782,560,816,560,850,560,884,560,918,560,952,560,986,560,1020,560,1054,560,1088,560,1122,560,1156,560,1190,560,1224,560,1258,560,1292,560,1326,560,1360,560,1564,560,1598,579,-1550,579,-1335,579,-1299,579,-1264,579,-1228,579,-1192,579,-1156,579,-1121,579,-1085,579,-1049,579,-1013,579,-978,579,-942,579,-763,579,-727,579,-692,579,-656,579,-48,579,131,579,274,579,310,579,345,579,381,579,417,579,453,579,488,579,524,579,560,579,596,579,631,579,667,579,703,579,739,579,774,579,810,579,846,579,882,579,917,579,953,579,989,579,1025,579,1060,579,1096,579,1132,579,1168,579,1203,579,1239,579,1275,579,1311,579,1346,579,1382,579,1597,598,-1611,598,-1573,598,-1536,598,-1498,598,-1385,598,-1347,598,-1309,598,-1271,598,-1233,598,-1196,598,-1158,598,-1120,598,-1082,598,-1045,598,-1007,598,-969,598,-742,598,-705,598,89,598,126,598,164,598,315,598,353,598,391,598,429,598,466,598,504,598,542,598,580,598,617,598,655,598,693,598,731,598,768,598,806,598,844,598,882,598,920,598,957,598,995,598,1033,598,1071,598,1108,598,1146,598,1184,598,1222,598,1260,598,1297,598,1335,598,1373,598,1411,598,1448,598,1486,598,1524,617,-1640,617,-1600,617,-1560,617,-1519,617,-1479,617,-1439,617,-1399,617,-1359,617,-1319,617,-1279,617,-1239,617,-1199,617,-1159,617,-1119,617,-1079,617,-1039,617,-998,617,-958,617,-798,617,-758,617,-477,617,-437,617,84,617,124,617,164,617,244,617,284,617,324,617,364,617,404,617,444,617,484,617,524,617,565,617,605,617,645,617,685,617,725,617,765,617,805,617,845,617,885,617,925,617,965,617,1005,617,1045,617,1086,617,1126,617,1166,617,1206,617,1246,617,1286,617,1326,617,1366,617,1406,617,1446,617,1486,617,1526,617,1566,617,1607,617,1647,617,1687,617,1727,636,-1715,636,-1586,636,-1544,636,-1501,636,-1458,636,-1415,636,-1373,636,-1330,636,-1287,636,-1244,636,-1202,636,-1159,636,-1116,636,-1074,636,-1031,636,-988,636,-945,636,-817,636,-689,636,-475,636,-433,636,123,636,166,636,251,636,294,636,337,636,379,636,422,636,465,636,508,636,550,636,593,636,636,636,678,636,721,636,764,636,807,636,849,636,892,636,935,636,978,636,1020,636,1063,636,1106,636,1148,636,1191,636,1234,636,1277,636,1319,636,1362,636,1405,636,1448,636,1490,636,1533,636,1576,636,1619,636,1661,636,1704,636,1747,655,-1800,655,-1754,655,-1663,655,-1617,655,-1571,655,-1525,655,-1479,655,-1433,655,-1388,655,-1342,655,-1296,655,-1250,655,-1204,655,-1159,655,-1113,655,-1067,655,-1021,655,-975,655,-929,655,-884,655,-700,655,-517,655,-471,655,-425,655,-196,655,-151,655,124,655,170,655,216,655,262,655,308,655,399,655,445,655,491,655,537,655,582,655,628,655,674,655,720,655,766,655,812,655,857,655,903,655,949,655,995,655,1041,655,1086,655,1132,655,1178,655,1224,655,1270,655,1316,655,1361,655,1407,655,1453,655,1499,655,1545,655,1590,655,1636,655,1682,655,1728,655,1774,674,-1800,674,-1602,674,-1553,674,-1503,674,-1454,674,-1404,674,-1355,674,-1306,674,-1256,674,-1207,674,-1157,674,-1108,674,-1058,674,-1009,674,-960,674,-910,674,-861,674,-762,674,-712,674,-663,674,-515,674,-465,674,-416,674,-366,674,178,674,227,674,277,674,326,674,375,674,524,674,573,674,623,674,672,674,721,674,771,674,820,674,870,674,919,674,969,674,1018,674,1068,674,1117,674,1166,674,1216,674,1265,674,1315,674,1364,674,1414,674,1463,674,1513,674,1562,674,1611,674,1661,674,1710,674,1760,693,-1585,693,-1531,693,-1477,693,-1424,693,-1316,693,-1262,693,-1209,693,-1155,693,-1101,693,-1047,693,-994,693,-940,693,-832,693,-725,693,-671,693,-510,693,-456,693,-402,693,-349,693,-295,693,189,693,243,693,296,693,619,693,780,693,834,693,888,693,941,693,995,693,1049,693,1103,693,1156,693,1210,693,1264,693,1318,693,1371,693,1425,693,1479,693,1533,693,1586,693,1640,693,1748,712,-1564,712,-1151,712,-1093,712,-857,712,-798,712,-739,712,-503,712,-444,712,-385,712,-326,712,-267,712,558,712,676,712,735,712,794,712,853,712,912,712,971,712,1030,712,1089,712,1148,712,1207,712,1266,712,1325,712,1384,712,1443,712,1502,712,1796,731,-1212,731,-1146,731,-1081,731,-950,731,-885,731,-820,731,-493,731,-427,731,-362,731,-297,731,553,731,814,731,880,731,945,731,1010,731,1076,731,1141,731,1272,750,-1066,750,-992,750,-919,750,-846,750,-552,750,-479,750,-405,750,-332,750,-258,750,916,750,990,750,1063,750,1430,750,1503,769,-962,769,-878,769,-794,769,-710,769,-626,769,-543,769,-459,769,-375,769,-291,769,-207,769,1050];
+const CENTRES=[["375 Pearl Street",40.71,-74,"États-Unis",""],["Swiss Fort Knox",46.49,7.25,"Suisse",""],["Leibniz Rechenzentrum",48.26,11.67,"Allemagne",""],["",48,7.85,"Allemagne",""],["Centre de données astronomiques de Strasbourg",48.58,7.77,"France",""],["German Climate Computing Centre",53.57,9.98,"Allemagne",""],["Deutsches Rechenzentrum",49.87,8.64,"Allemagne",""],["earthDATAsafe",47.45,15.34,"Autriche",""],["Scientific Computing Center",49.01,8.41,"Allemagne",""],["Max Planck Computing and Data Facility",48.26,11.67,"Allemagne",""],["Regional Computing Centre of Erlangen",49.57,11.03,"Allemagne",""],["Leibniz Universität IT Services",52.38,9.72,"Allemagne",""],["Oak Ridge Leadership Computing Facility",35.93,-84.32,"États-Unis",""],["Pittsburgh Supercomputing Center",40.45,-79.95,"États-Unis",""],["Telegraph Building",39.91,116.37,"République populaire de Chine",""],["NTT Telepark Dojima",34.7,135.49,"Japon",""],["Utah Data Center",40.43,-111.93,"États-Unis",""],["",63.98,-22.58,"Islande",""],["Foulum Data Center",56.48,9.57,"Danemark","APPLE ApS"],["base sous-marine de Marseille Martha",43.34,5.35,"France",""],["NCAR-Wyoming Supercomputing Center",41.13,-104.9,"États-Unis",""],["",43.18,141.3,"Japon","Sakura Internet"],["Global Switch London North",51.51,-0.01,"Royaume-Uni",""],["Communication, Information, Media Centre of the University of Konstanz",47.69,9.19,"Allemagne",""],["",53.09,8.79,"Allemagne",""],["",50.06,14.53,"Tchéquie","VSHosting"],["IBM-Haus",52.51,13.32,"Allemagne",""],["Bunker Kloetinge",51.5,3.91,"Pays-Bas",""],["Centre de données de l'Université Laval",46.78,-71.28,"Canada","Université Laval"],["Computer Uitwijk Centrum",52.51,5.47,"Pays-Bas",""],["Rechenzentrum Potsdam",52.4,13.05,"Allemagne",""],["Meta Odense Data Center",55.37,10.48,"Danemark","Cassin Networks ApS"],["DataBank DFW1",32.78,-96.8,"États-Unis","Federal Reserve Bank of Dallas, Digital Realty"],["OPCORE DC2",48.79,2.41,"France",""],["OPCORE DC3",48.77,2.38,"France",""],["Scaleway DC4",48.83,2.3,"France",""],["OPCORE DC5",49.05,2.14,"France",""],["Mayoral Drive Exchange",-36.85,174.76,"Nouvelle-Zélande",""],["Bryant Building",39.1,-94.58,"États-Unis",""],["Cultybraggan nuclear bunker",56.36,-3.99,"Royaume-Uni",""],["National Astronomical Data Center",40,116.39,"République populaire de Chine",""],["Google Data Center Fredericia",55.56,9.65,"Danemark","Google"],["Telehouse South",51.51,0,"Royaume-Uni",""],["Lehmann Center Data Center",51.02,13.72,"Allemagne",""],["",51.05,13.74,"Allemagne",""],["Datasur",5.75,-55.27,"Suriname",""],["Zentrales EDV-Gebäude",48.14,11.57,"Allemagne",""],["Google Data Center, Elmina Business Park",3.22,101.52,"Malaisie",""],["datacenter Lübbenau",51.85,13.97,"Allemagne",""],["",52.26,9.78,"Allemagne",""],["National Supercomputing Center in Shenzhen",22.6,113.98,"République populaire de Chine",""],["Irish Centre for High-End Computing",53.34,-6.24,"Irlande",""],["Hartree Centre",53.34,-2.64,"Royaume-Uni",""],["Maui High Performance Computing Center",20.75,-156.44,"États-Unis",""],["CAS Cloud Computing Center",23.03,113.75,"République populaire de Chine",""],["EPCC",55.92,-3.17,"Royaume-Uni",""],["Bologna Technopole",44.52,11.36,"Italie","Émilie-Romagne"],["Syracuse University Green Data Center",43.01,-76.12,"États-Unis","Université de Syracuse"],["Hyperion",32.48,-91.63,"États-Unis",""],["LvLiang Cloud Computing Center",37.52,111.14,"République populaire de Chine",""],["High Performance Computing Center, Stuttgart",48.74,9.1,"Allemagne",""],["San Diego Supercomputer Center",32.88,-117.24,"États-Unis",""],["Computational Center for Nanotechnology Innovations",42.68,-73.7,"États-Unis",""],["Massachusetts Green High Performance Computing Center",42.2,-72.61,"États-Unis",""],["National Supercomputer Center of Tianjin",39.04,117.72,"République populaire de Chine",""],["Shanghai Supercomputer Center",31.21,121.6,"République populaire de Chine",""],["National Supercomputing Center in Guangzhou",23.07,113.39,"République populaire de Chine",""],["National Supercomputing Center in Jinan",36.67,117.13,"République populaire de Chine",""],["National Supercomputing Center in Changsha",28.18,112.94,"République populaire de Chine",""],["National Supercomputing Center in Wuxi",31.55,120.25,"République populaire de Chine",""],["Telehouse North",51.51,0,"Royaume-Uni",""],["Telehouse North Two",51.51,0,"Royaume-Uni",""],["Telehouse East",51.51,0,"Royaume-Uni",""],["Telehouse West",51.51,0,"Royaume-Uni",""],["Global Switch London East",51.51,0,"Royaume-Uni",""],["Global Switch London South",51.51,-0.01,"Royaume-Uni",""],["Digital Realty LHR20",51.5,-0.01,"Royaume-Uni",""],["Digital Realty LGW14",51.32,-0.59,"Royaume-Uni",""],["Meta Henrico Data Center",37.48,-77.24,"États-Unis","Meta"],["PANTAMI CBT CENTRE",10.27,11.17,"Nigeria",""],["Almere Data Center",52.36,5.27,"Pays-Bas",""],["MinersHub",24.99,55.18,"Émirats arabes unis",""],["Data center Westpoort",52.39,4.83,"Pays-Bas",""],["Microsoft Data Center Campus Middenmeer",52.76,5.04,"Pays-Bas","Microsoft"],["600 West 7th Street",34.05,-118.26,"États-Unis",""],["Alastyr Datacenter",38.42,27.19,"Turquie",""],["Univision Tower",32.79,-96.79,"États-Unis",""],["Project Jupiter",31.81,-106.66,"États-Unis",""],["Stargate UAE Abu Dhabi",24.15,54.45,"Émirats arabes unis",""],["Campus IA",48.58,2.75,"France",""],["Sparkle Sicily Hub",38.16,13.32,"Italie",""]];
+
+{
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const eo = t => 1 - (1 - t) ** 3;
+const fr = (n, d = 0) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animated = !!(window.gsap && window.ScrollTrigger) && !reduce;
+document.documentElement.classList.add(animated ? 'anim' : 'static');
+function fit(cv) {
+  const W = Math.max(1, cv.clientWidth), H = Math.max(1, cv.clientHeight), d = Math.min(2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); return [c, W, H];
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function shade(hex, a) { const n = parseInt(hex.slice(1), 16); const f = c => Math.max(0, Math.min(255, Math.round(a < 0 ? c * (1 + a) : c + (255 - c) * a))); return '#' + [f(n >> 16), f(n >> 8 & 255), f(n & 255)].map(c => c.toString(16).padStart(2, '0')).join(''); }
+const DRAW = {}, LAST = {};
+const run = (k, p) => { LAST[k] = p; if (DRAW[k]) DRAW[k](p); };
+
+/* ---------- references ---------- */
+const REFS = [
+ 'Tom B. Brown et al. « Language Models are Few-Shot Learners ». NeurIPS 2020. https://arxiv.org/abs/2005.14165',
+ 'Llama Team, AI @ Meta. The Llama 3 Herd of Models. 31 juillet 2024. https://arxiv.org/abs/2407.21783',
+ 'Christoph Schuhmann et al. « LAION-5B: An open large-scale dataset for training next generation image-text models ». NeurIPS 2022, Datasets and Benchmarks. https://arxiv.org/abs/2210.08402',
+ 'Parlement européen et Conseil de l’UE. Directive (UE) 2019/790 sur le droit d’auteur et les droits voisins dans le marché unique numérique, article 4. 2019. https://eur-lex.europa.eu/eli/dir/2019/790/oj',
+ 'Parlement européen et Conseil de l’UE. Règlement (UE) 2024/1689 établissant des règles harmonisées concernant l’intelligence artificielle, article 53. 2024. https://eur-lex.europa.eu/eli/reg/2024/1689/oj',
+ 'Guilherme Penedo et al. « The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale ». NeurIPS 2024, Datasets and Benchmarks. https://arxiv.org/abs/2406.17557',
+ 'Katherine Lee et al. « Deduplicating Training Data Makes Language Models Better ». ACL 2022. https://arxiv.org/abs/2107.06499',
+ 'Jesse Dodge et al. « Documenting Large Webtext Corpora: A Case Study on the Colossal Clean Crawled Corpus ». EMNLP 2021. https://arxiv.org/abs/2104.08758',
+ 'Pablo Villalobos et al. « Position: Will we run out of data? Limits of LLM scaling based on human-generated data ». ICML 2024. https://arxiv.org/abs/2211.04325',
+ 'Ilia Shumailov et al. « AI models collapse when trained on recursively generated data ». Nature 631 (2024), p. 755-759. https://doi.org/10.1038/s41586-024-07566-y',
+ 'Long Ouyang et al. « Training language models to follow instructions with human feedback ». NeurIPS 2022. https://arxiv.org/abs/2203.02155',
+ 'Billy Perrigo. « Exclusive: OpenAI Used Kenyan Workers on Less Than $2 Per Hour to Make ChatGPT Less Toxic ». TIME, 18 janvier 2023. https://time.com/6247678/openai-chatgpt-kenya-workers/',
+ 'Janine Berg et al. Digital labour platforms and the future of work: Towards decent work in the online world. Organisation internationale du travail (OIT), Genève, 2018.',
+ 'Clément Le Ludec, Maxime Cornet et Antonio A. Casilli. « The problem with annotation. Human labour and outsourcing between France and Madagascar ». Big Data & Society 10.2 (2023). https://doi.org/10.1177/20539517231188723',
+ 'Michelle Kim. « The gig workers who are training humanoid robots at home ». MIT Technology Review, 1er avril 2026. https://www.technologyreview.com/2026/04/01/1134863/humanoid-data-training-gig-economy-2026-breakthrough-technology/',
+ 'Agence France-Presse (AFP). « Folding clothes, making coffee and sandwich — Indian workers training AI robots to take their jobs ». Dawn, 11 juin 2026. https://www.dawn.com/news/2006842',
+ 'International Energy Agency. Energy and AI. IEA, Paris, 2025. https://www.iea.org/reports/energy-and-ai',
+ 'Synergy Research Group. « Hyperscale Spending Spree is Driving Dramatic Growth in Data Center Capacity ». 19 décembre 2025. https://www.srgresearch.com/articles/hyperscale-spending-spree-is-driving-dramatic-growth-in-data-center-capacity',
+ 'Wikidata. Wikidata:Licensing. https://www.wikidata.org/wiki/Wikidata:Licensing',
+ 'Alexandra Sasha Luccioni, Sylvain Viguier et Anne-Laure Ligozat. « Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model ». Journal of Machine Learning Research 24.253 (2023), p. 1-15.',
+ 'Cooper Elsworth et al. Measuring the environmental impact of delivering AI at Google Scale. Google, août 2025. https://arxiv.org/abs/2508.15734',
+ 'Pengfei Li et al. Making AI Less “Thirsty”: Uncovering and Addressing the Secret Water Footprint of AI Models. 2023. https://arxiv.org/abs/2304.03271',
+ 'Kate Crawford. Contre-atlas de l’intelligence artificielle. Les coûts politiques, sociaux et environnementaux de l’IA. Zulma, Paris, 2022 (trad. de Atlas of AI, Yale University Press, 2021).',
+ 'Antonio Varas et al. Strengthening the Global Semiconductor Supply Chain in an Uncertain Era. Boston Consulting Group et Semiconductor Industry Association, 2021.',
+ 'U.S. Geological Survey. Mineral Commodity Summaries 2024. USGS, 2024. https://doi.org/10.3133/mcs2024',
+ 'Cornelis P. Baldé et al. The Global E-waste Monitor 2024. UIT et UNITAR, Genève/Bonn, 2024.',
+ 'Peng Wang et al. « E-waste challenges of generative artificial intelligence ». Nature Computational Science 4 (2024), p. 818-823. https://doi.org/10.1038/s43588-024-00712-6'
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+$('#refs').innerHTML = REFS.map((r, i) => { const m = r.match(/(https?:\/\/\S+)$/); const t = m ? r.slice(0, m.index) : r; return `<li id="ref${i + 1}">${esc(t)}${m ? `<a href="${esc(m[1])}" target="_blank" rel="noopener">${esc(m[1])}</a>` : ''}</li>`; }).join('');
+
+/* ---------- drills: strata ---------- */
+document.querySelectorAll('.drill').forEach(d => {
+  const A = d.dataset.from, B = d.dataset.to;
+  const mix = t => { const a = parseInt(A.slice(1), 16), b = parseInt(B.slice(1), 16); const m = (s) => Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t); return `rgb(${m(16)},${m(8)},${m(0)})`; };
+  let s = `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><rect width="1000" height="1000" fill="${A}"/>`;
+  for (let k = 1; k <= 9; k++) { const y0 = k * 100 + 20; let path = `M0 1000 L0 ${y0}`; for (let x = 0; x <= 1000; x += 50) path += ` L${x} ${(y0 + (rnd() - .5) * 46).toFixed(0)}`; s += `<path d="${path} L1000 1000 Z" fill="${mix(k / 9)}"/>`; }
+  d.insertAdjacentHTML('afterbegin', s + '</svg>');
+  const dark = (parseInt(B.slice(1, 3), 16) + parseInt(B.slice(3, 5), 16) + parseInt(B.slice(5, 7), 16)) < 400;
+  d.style.color = dark ? '#fff' : '#15110e';
+  d.dataset.chap = d.nextElementSibling.dataset.chap; d.dataset.hc = dark ? '#ffffff' : '#15110e';
+});
+
+/* ---------- hero ---------- */
+const ansTxt = "J'ai été entraîné sur d'immenses quantités de données.";
+const ans = $('#ans');
+ans.innerHTML = ansTxt.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ');
+const ansW = [...ans.querySelectorAll('span')];
+if (!reduce) { ansW.forEach(w => w.style.opacity = 0); ansW.forEach((w, i) => setTimeout(() => { w.style.transition = 'opacity .3s'; w.style.opacity = 1; }, 600 + i * 140)); }
+DRAW.hero = p => {
+  const vh = innerHeight;
+  ansW.forEach((w, i) => { const t = eo(seg(p, .08 + i * .05, .55 + i * .05)); w.style.transform = `translate(${(i % 2 ? 1 : -1) * t * 40}px,${t * t * vh * .6}px) rotate(${(i % 2 ? 1 : -1) * t * 28}deg)`; });
+  $('#chat').style.opacity = 1 - seg(p, .55, .9) * .85;
+  $('#pill').style.opacity = 1 - seg(p, 0, .15);
+};
+
+/* ---------- S1 ---------- */
+DRAW.tok = p => {
+  const [c, W, H] = fit($('#cvTok')); const cols = 10, rows = 5, g = 8;
+  const cell = Math.max(4, Math.min((W - (cols - 1) * g) / cols, (H - (rows - 1) * g) / rows));
+  const ox = 0, oy = (H - (rows * cell + (rows - 1) * g)) / 2;
+  const a0 = eo(seg(p, 0, .22));
+  for (let k = 0; k < 50; k++) {
+    const x = ox + (k % cols) * (cell + g), y = oy + Math.floor(k / cols) * (cell + g);
+    c.strokeStyle = 'rgba(21,17,14,.22)'; c.lineWidth = 1.5; rr(c, x + .75, y + .75, cell - 1.5, cell - 1.5, 6); c.stroke();
+    const t = k === 0 ? a0 : eo(seg(p, .3 + (k - 1) * .011, .3 + (k - 1) * .011 + .07));
+    if (t > 0) { const s = cell * t; c.fillStyle = k === 0 ? '#15110e' : '#8a3b12'; rr(c, x + (cell - s) / 2, y + (cell - s) / 2, s, s, 6 * t); c.fill(); }
+    if (k === 0 && a0 > .95 && cell >= 46) { c.fillStyle = '#f2b134'; c.font = '600 13px "Instrument Sans",sans-serif'; c.textAlign = 'center'; c.fillText('GPT-3', x + cell / 2, y + cell / 2 + 4); }
+  }
+  const v = p < .3 ? 300 * a0 : 300 + 14700 * ease(seg(p, .3, .9));
+  $('#tokN').textContent = fr(Math.round(v / (v > 1000 ? 100 : 1)) * (v > 1000 ? 100 : 1)) + ' milliards';
+  $('#tokL').textContent = p < .3 ? 'GPT-3 · 2020' : (p < .9 ? 'vers Llama 3 · 2024' : 'Llama 3 · 2024, plus de 15 000 milliards');
+  $('#tokX').style.opacity = seg(p, .88, .96);
+};
+DRAW.corpus = p => {
+  const a = 60 * eo(seg(p, 0, .3)), b = 40 * eo(seg(p, .28, .45));
+  $('#ccA').style.width = a + '%'; $('#ccB').style.width = b + '%';
+  $('#ccAv').textContent = Math.round(a); $('#ccBv').textContent = Math.round(b);
+  const l = 5.85 * ease(seg(p, .48, .85));
+  $('#laionN').textContent = fr(l, 2) + ' milliards';
+  const [c, W, H] = fit($('#cvMosaic')); const sz = 22, gap = 6, cols = Math.floor(W / (sz * 2 + gap * 2)), rows = Math.floor(H / (sz + gap));
+  const n = Math.floor(cols * rows * seg(p, .5, .95)); let s2 = 3;
+  const r2 = () => (s2 = s2 * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < cols * rows; i++) {
+    const x = (i % cols) * (sz * 2 + gap * 2), y = Math.floor(i / cols) * (sz + gap); const on = i < n;
+    c.fillStyle = on ? `hsl(${Math.floor(r2() * 360)} 55% ${40 + r2() * 25}%)` : 'rgba(21,17,14,.08)'; if (!on) { r2(); r2(); }
+    rr(c, x, y, sz, sz, 4); c.fill();
+    c.fillStyle = on ? 'rgba(21,17,14,.55)' : 'rgba(21,17,14,.08)'; rr(c, x + sz + 5, y + 6, sz * .9, 3, 1.5); c.fill(); rr(c, x + sz + 5, y + 13, sz * .6, 3, 1.5); c.fill();
+  }
+};
+DRAW.droit = p => {
+  const e1 = eo(seg(p, 0, .28)), s1 = seg(p, .3, .4), e2 = eo(seg(p, .42, .7)), s2 = seg(p, .72, .82);
+  const d1 = $('#doc1'), d2 = $('#doc2');
+  d1.style.opacity = e1; d1.style.transform = `translateY(${(1 - e1) * 60}px) rotate(${-3 * e1}deg)`;
+  d2.style.opacity = e2; d2.style.transform = `translateY(${(1 - e2) * 60}px) rotate(${2.5 * e2}deg)`;
+  $('#st1').style.opacity = s1; $('#st1').style.transform = `rotate(8deg) scale(${1.6 - .6 * s1})`;
+  $('#st2').style.opacity = s2; $('#st2').style.transform = `rotate(-6deg) scale(${1.6 - .6 * s2})`;
+};
+
+/* ---------- S2 ---------- */
+DRAW.cube = p => {
+  const svg = $('#cube'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const Smax = Math.min(H * .38, W * .4), e = ease(seg(p, .12, .85)), ratio = Math.cbrt(45000 / 570);
+  const s = Smax * (1 - e * (1 - 1 / ratio));
+  const cx = W * .58, by = H * .92, cos = Math.cos(Math.PI / 6), sin = .5;
+  const cube = (s, fill, stroke, dash) => {
+    const dx = s * cos, dy = s * sin, B = [cx, by], L = [cx - dx, by - dy], R = [cx + dx, by - dy], T = [cx, by - s], TL = [cx - dx, by - dy - s], TR = [cx + dx, by - dy - s], TB = [cx, by - 2 * dy - s];
+    const P = a => a.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ');
+    const st = stroke ? `stroke="${stroke}" stroke-width="2" ${dash ? 'stroke-dasharray="6 6"' : ''}` : '';
+    return `<polygon points="${P([B, L, TL, T])}" fill="${fill[0]}" ${st}/><polygon points="${P([B, R, TR, T])}" fill="${fill[1]}" ${st}/><polygon points="${P([T, TL, TB, TR])}" fill="${fill[2]}" ${st}/>`;
+  };
+  svg.innerHTML = cube(Smax, ['none', 'none', 'none'], 'rgba(255,245,236,.45)', true) + cube(s, ['#ffd28a', '#e9a64a', '#fff0cf'], '', false);
+  const v = 45000 * (570 / 45000) ** e;
+  $('#cubeN').textContent = v >= 1000 ? fr(v / 1000, v / 1000 < 10 ? 1 : 0) + ' To' : fr(Math.round(v)) + ' Go';
+  $('#cubeL').textContent = e < 1 ? 'texte compressé, Common Crawl' : 'après filtrage, environ 79 fois moins';
+};
+const PIPE_STAGES = [['extraire le texte', ['menu de navigation', 'publicité']], ['choisir les langues', ['autre langue']], ['écarter la mauvaise qualité', ['texte incomplet']], ['supprimer les doublons', ['copie du même article']]];
+const PIPE = []; { for (let i = 0; i < 54; i++) { const r = rnd(); const f = r < .28 ? 0 : r < .44 ? 1 : r < .64 ? 2 : r < .8 ? 3 : 4; const lab = f < 4 ? PIPE_STAGES[f][1][Math.floor(rnd() * PIPE_STAGES[f][1].length)] : 'texte conservé'; PIPE.push({ f, lab, x: rnd(), t0: .02 + i * .72 / 54, side: rnd() < .5 ? -1 : 1 }); } }
+DRAW.pipe = p => {
+  const [c, W, H] = fit($('#cvPipe')); const ys = [.2, .4, .6, .78].map(f => f * H), tray = H * .93;
+  c.font = '600 14px "Instrument Sans",sans-serif'; c.textAlign = 'left';
+  ys.forEach((y, i) => { c.strokeStyle = 'rgba(255,245,236,.75)'; c.setLineDash([3, 7]); c.lineWidth = 2; c.beginPath(); c.moveTo(W * .08, y); c.lineTo(W * .92, y); c.stroke(); c.setLineDash([]); c.fillStyle = '#ffd28a'; c.fillText(`${i + 1}. ${PIPE_STAGES[i][0]}`, W * .08, y - 8); });
+  c.fillStyle = '#7a2d18'; rr(c, W * .25, tray - 6, W * .5, H - tray + 6, 8); c.fill(); c.fillStyle = '#fff5ec'; c.textAlign = 'center'; c.fillText('corpus d\'entraînement', W / 2, tray + 13);
+  c.font = '500 13px "IBM Plex Mono",monospace';
+  PIPE.forEach(d => {
+    const u = (p - d.t0) / .2; if (u <= 0 || u >= 1.05) return;
+    const yT = d.f < 4 ? ys[d.f] - 12 : tray - 14, x0 = W * (.14 + .72 * d.x);
+    let x = x0, y, a = 1, red = false;
+    if (u < .6) { const t = u / .6; y = -20 + (yT + 20) * t * t; if (d.f === 4) x = x0 + (W / 2 - x0) * t * t; }
+    else { const t = (u - .6) / .4; y = yT; if (d.f < 4) { red = true; x = x0 + d.side * t * W * .5; a = 1 - t; } else { x = W / 2; a = 1 - t; } }
+    const tw = c.measureText(d.lab).width + 16; c.globalAlpha = clamp(a);
+    c.fillStyle = red ? '#ff4a1c' : '#fff5ec'; rr(c, x - tw / 2, y - 11, tw, 22, 11); c.fill();
+    c.fillStyle = red ? '#fff' : '#15110e'; c.fillText(d.lab, x, y + 4); c.globalAlpha = 1;
+  });
+};
+DRAW.bias = p => {
+  ['#bc1', '#bc2', '#bc3'].forEach((id, i) => {
+    const el = $(id), t = eo(seg(p, .05 + i * .26, .25 + i * .26)), r = seg(p, .25 + i * .26, .3 + i * .26);
+    const W = el.parentElement.clientWidth;
+    el.style.transform = `translateX(${t * W * .42}px) rotate(${r * (i % 2 ? 4 : -4)}deg)`;
+    el.style.opacity = 1 - r * .45;
+    const em = el.querySelector('em'); em.style.opacity = r; em.style.transform = `rotate(6deg) scale(${1.5 - .5 * r})`;
+  });
+};
+(() => { const tl = $('#tline'); const yr = y => (y - 2020) / 16 * 100; let h = ''; for (let y = 2020; y <= 2036; y += 4) h += `<span class="tk" style="left:${yr(y)}%">${y}</span>`; h += `<span class="now" style="left:${yr(2026.95)}%">décembre 2026</span>`; tl.insertAdjacentHTML('beforeend', h); })();
+DRAW.rare = p => {
+  const b = $('#band'); b.style.left = (6 / 16 * 100) + '%'; b.style.width = (6 / 16 * 100 * eo(seg(p, 0, .3))) + '%';
+  const [c, W, H] = fit($('#cvCollapse')); const G = 1 + Math.floor(7 * seg(p, .35, .95)), base = H - 24;
+  c.strokeStyle = 'rgba(255,245,236,.4)'; c.beginPath(); c.moveTo(0, base); c.lineTo(W, base); c.stroke();
+  for (let g = 0; g < G; g++) {
+    const sg = .95 * .78 ** g, hgt = Math.min(base - 8, (base * .32) / sg ** .55);
+    c.beginPath();
+    for (let i = 0; i <= 160; i++) { const xx = -3 + 6 * i / 160, y = base - hgt * Math.exp(-(xx * xx) / (2 * sg * sg)); const X = W * (i / 160); i ? c.lineTo(X, y) : c.moveTo(X, y); }
+    const t = g / 7; c.strokeStyle = g === G - 1 ? '#ffd28a' : `rgba(255,245,236,${.25 + .3 * t})`; c.lineWidth = g === G - 1 ? 3 : 1.5; c.stroke();
+  }
+  c.fillStyle = '#ffd28a'; c.font = '600 13px "Instrument Sans",sans-serif'; c.textAlign = 'left';
+  c.fillText(`génération ${G - 1}`, 8, 18);
+  c.fillStyle = 'rgba(255,245,236,.85)'; c.textAlign = 'right'; c.fillText('cas rares', W - 8, base - 10); c.textAlign = 'left'; c.fillText('cas rares', 8, base - 10);
+};
+
+/* ---------- S3 ---------- */
+let fid = 0;
+function hair(o, part) {
+  const h = o.hair, S = {
+    bob: { back: `<path d="M37 66 C34 34 50 29 60 29 C71 29 87 34 83 66 L84 88 L71 88 L72 60 L48 60 L49 88 L36 88 Z" fill="${h}"/>`, front: `<path d="M40 54 C41 37 51 32 60 32 C70 32 79 38 80 54 C72 47 50 47 40 54 Z" fill="${h}"/>` },
+    curly: { back: '', front: [[44, 44, 9], [52, 36, 9], [62, 33, 10], [72, 37, 9], [78, 46, 8], [41, 54, 7], [80, 56, 7], [58, 40, 8]].map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="${h}"/>`).join('') },
+    bun: { back: `<circle cx="60" cy="27" r="10" fill="${h}"/>`, front: `<path d="M40 58 C38 38 50 33 60 33 C72 33 82 38 80 58 C74 46 48 45 40 58 Z" fill="${h}"/>` },
+    short: { back: '', front: `<path d="M40 56 C39 37 50 32 61 32 C72 32 81 39 80 56 C74 46 63 44 52 46 C46 48 42 52 40 56 Z" fill="${h}"/>` },
+    long: { back: `<path d="M36 62 C34 33 50 29 60 29 C72 29 88 34 84 62 L88 104 L70 98 L72 60 L48 60 L50 98 L32 104 Z" fill="${h}"/>`, front: `<path d="M40 56 C40 37 52 32 62 32 C72 33 80 40 80 56 C70 44 56 44 40 56 Z" fill="${h}"/>` },
+    cam: { back: '', front: `<path d="M40 56 C39 37 50 32 61 32 C72 32 81 39 80 56 C74 46 63 44 52 46 C46 48 42 52 40 56 Z" fill="${h}"/><path d="M38 50 Q60 40 82 50" stroke="#15110e" stroke-width="4" fill="none"/><rect x="52" y="38" width="16" height="11" rx="3" fill="#15110e"/><circle cx="60" cy="43.5" r="3" fill="#4cb3e6"/>` }
+  }; return S[o.style][part];
+}
+function bust(o) {
+  const id = 'b' + (fid++), sk = o.skin, top = o.top;
+  return `<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset=".35" stop-color="${top}"/><stop offset="1" stop-color="${shade(top, -.28)}"/></linearGradient><linearGradient id="${id}s" x1="0" x2="1"><stop offset=".4" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk, -.16)}"/></linearGradient></defs>${hair(o, 'back')}<path d="M14 150 C14 113 33 96 60 96 C87 96 106 113 106 150 Z" fill="url(#${id})"/><path d="M50 96 L60 110 L70 96 Z" fill="${shade(top, -.35)}" opacity=".55"/><rect x="52" y="78" width="16" height="22" rx="7" fill="${shade(sk, -.18)}"/><ellipse cx="60" cy="61" rx="20" ry="23" fill="url(#${id}s)"/><ellipse cx="53" cy="66" rx="1.9" ry="1.4" fill="#2a1a12"/><ellipse cx="67" cy="66" rx="1.9" ry="1.4" fill="#2a1a12"/><path d="M49 60 q4 -2 8 0 M63 60 q4 -2 8 0" stroke="${shade(o.hair, .1)}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M60 67 q-2 5 1 6" stroke="${shade(sk, -.3)}" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M56 77 q4 2 8 0" stroke="${shade(sk, -.4)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>${hair(o, 'front')}<path d="M18 150 C20 132 30 124 42 128 L48 150 Z" fill="${shade(top, -.15)}"/><path d="M102 150 C100 132 90 124 78 128 L72 150 Z" fill="${shade(top, -.32)}"/></svg>`;
+}
+const WORKERS = [
+  ['Classer des réponses', { skin: '#e9b99a', hair: '#2a1a12', style: 'bob', top: '#2f5fd0' }],
+  ['Repérer des contenus dangereux', { skin: '#a8724e', hair: '#1a0f0a', style: 'curly', top: '#e8573b' }],
+  ['Créer du contenu', { skin: '#f1c8a8', hair: '#b5652a', style: 'bun', top: '#f2b134' }],
+  ['Étiqueter des données', { skin: '#6e4630', hair: '#120a06', style: 'short', top: '#f4f2ee' }],
+  ['Annoter pour l\'Europe', { skin: '#dba27e', hair: '#3b2315', style: 'long', top: '#7a3fb0' }],
+  ['Se filmer pour la robotique', { skin: '#c48b66', hair: '#2a1a12', style: 'cam', top: '#15110e' }]
+];
+$('#people').innerHTML = WORKERS.map(w => `<div class="person">${bust(w[1])}</div>`).join('');
+$('#laps').innerHTML = WORKERS.map(() => '<div class="lap"></div>').join('');
+$('#roles').innerHTML = WORKERS.map(w => `<div>${esc(w[0])}</div>`).join('');
+const narrow = matchMedia('(max-width: 760px)');
+const fitPeople = () => document.querySelectorAll('.person svg').forEach(s => s.setAttribute('preserveAspectRatio', narrow.matches ? 'xMidYMax slice' : 'xMidYMax meet'));
+fitPeople(); narrow.addEventListener('change', fitPeople);
+const people = [...document.querySelectorAll('.person')];
+DRAW.table = p => {
+  $('#strike').style.transform = `scaleX(${ease(seg(p, .04, .22))})`;
+  $('#auto').style.opacity = 1 - .55 * seg(p, .18, .28);
+  const h = eo(seg(p, .24, .4)); $('#hand').style.opacity = h; $('#hand').style.transform = `translateY(${(1 - h) * 30}px)`;
+  people.forEach((el, i) => { el.style.transform = `translateY(${(1 - eo(seg(p, .4 + i * .06, .62 + i * .06))) * 104}%)`; });
+  $('#roles').style.opacity = seg(p, .85, .97);
+};
+$('#heads').innerHTML = Array.from({ length: 40 }, () => '<i></i>').join('');
+const heads = [...document.querySelectorAll('#heads i')];
+DRAW.ab = p => { const n = Math.round(40 * seg(p, .25, .9)); heads.forEach((h, i) => h.classList.toggle('on', i < n)); };
+['#abA', '#abB'].forEach(id => $(id).addEventListener('click', () => { $('#abA').classList.toggle('pick', id === '#abA'); $('#abB').classList.toggle('pick', id === '#abB'); $('#abMsg').textContent = 'Merci. Cette préférence peut servir à ajuster le modèle : vous venez de faire du RLHF.'; }));
+DRAW.pay = p => {
+  const a = eo(seg(p, 0, .3)), b = eo(seg(p, .32, .6)), c = eo(seg(p, .62, .9));
+  const b1 = $('#pb1'); b1.style.left = (1.32 / 5 * 100 * a) + '%'; b1.style.width = (.68 / 5 * 100 * a) + '%';
+  $('#pv1').textContent = a > 0 ? `${fr(1.32 * a, 2)} à ${fr(2 * a, 2)} $/h` : '0 $/h';
+  $('#pb2').style.width = (4.43 / 5 * 100 * b) + '%'; $('#pv2').textContent = fr(4.43 * b, 2) + ' $/h';
+  $('#pb3').style.width = (3.31 / 5 * 100 * c) + '%'; $('#pv3').textContent = fr(3.31 * c, 2) + ' $/h';
+};
+const LANDV = []; for (let i = 0; i < LAND.length; i += 2) LANDV.push([LAND[i] / 10, LAND[i + 1] / 10]);
+const GEO = [
+  { a: [37.77, -122.42], b: [-1.29, 36.82], la: 'OpenAI (États-Unis)', lb: 'Sama, Kenya [12]' },
+  { a: [48.86, 2.35], b: [-18.88, 47.51], la: 'Entreprises d\'IA françaises', lb: 'Madagascar [14]' },
+  { a: null, b: [13.08, 80.27], lb: 'Chennai, Inde : robotique [16]' }
+];
+DRAW.geo = p => {
+  const [c, W, H] = fit($('#cvGeo'));
+  const lo0 = -130, lo1 = 150, la0 = 64, la1 = -42, k = Math.min(W / (lo1 - lo0), H / (la0 - la1)), ox = (W - (lo1 - lo0) * k) / 2, oy = (H - (la0 - la1) * k) / 2;
+  const P = (la, lo) => [ox + (lo - lo0) * k, oy + (la0 - la) * k];
+  c.fillStyle = 'rgba(230,241,236,.32)';
+  LANDV.forEach(([la, lo]) => { if (lo < lo0 || lo > lo1 || la > la0 || la < la1) return; const [x, y] = P(la, lo); c.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); });
+  c.font = '600 13px "Instrument Sans",sans-serif';
+  GEO.forEach((g, i) => {
+    const t = eo(seg(p, .05 + i * .3, .3 + i * .3)); if (!t) return;
+    const B = P(...g.b);
+    if (g.a) {
+      const A = P(...g.a), mx = (A[0] + B[0]) / 2, my = Math.min(A[1], B[1]) - Math.abs(B[0] - A[0]) * .28;
+      c.strokeStyle = '#ffcf96'; c.lineWidth = 2; c.beginPath();
+      for (let s = 0; s <= 40 * t; s++) { const u = s / 40, x = (1 - u) ** 2 * A[0] + 2 * (1 - u) * u * mx + u * u * B[0], y = (1 - u) ** 2 * A[1] + 2 * (1 - u) * u * my + u * u * B[1]; s ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(A[0], A[1], 4, 0, 7); c.fill();
+      c.fillStyle = '#e6f1ec'; c.textAlign = 'center'; if (W > 420) c.fillText(g.la, A[0], A[1] - 10);
+    }
+    if (t > .95 || !g.a) {
+      const r = g.a ? 1 : t; c.fillStyle = 'rgba(255,207,150,.25)'; c.beginPath(); c.arc(B[0], B[1], 14 * r, 0, 7); c.fill();
+      c.fillStyle = '#ffcf96'; c.beginPath(); c.arc(B[0], B[1], 6 * r, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.textAlign = B[0] > W * .7 ? 'right' : 'left'; c.fillText(g.lb, B[0] + (B[0] > W * .7 ? -14 : 14), B[1] + 22 + i * 4);
+    }
+  });
+};
+const reasons = [...document.querySelectorAll('#reasons li')];
+DRAW.cam = p => reasons.forEach((li, i) => { const t = seg(p, .08 + i * .28, .28 + i * .28); li.style.opacity = .15 + .85 * t; li.style.transform = `translateX(${(1 - eo(t)) * 30}px)`; });
+
+/* ---------- S4 ---------- */
+const N = 14, GAP = 240, world = $('#world'); let wh = '';
+for (let i = 0; i < N; i++) for (const side of [-1, 1]) {
+  const l = Math.max(.06, .22 - i * .012); let leds = '';
+  for (let k = 0; k < 7; k++) leds += `<i class="${rnd() < .1 ? 'r' : ''}" style="left:${12 + rnd() * 170}px;top:${14 + Math.floor(rnd() * 16) * 17}px;animation-delay:${(rnd() * 1.2).toFixed(2)}s;animation-duration:${(.5 + rnd() * 1.4).toFixed(2)}s"></i>`;
+  wh += `<div class="rack" style="--rb:hsl(220 14% ${l * 100}%);transform:translate3d(${side * 260}px,0,${-i * GAP - 120}px) rotateY(${-side * 90}deg)">${leds}</div>`;
+}
+const depth = N * GAP + 600;
+wh += `<div class="plane" style="top:${-depth / 2}px;height:${depth}px;transform:translate3d(0,150px,${-depth / 2 + 300}px) rotateX(90deg);background:repeating-linear-gradient(#0000 0 118px,rgba(120,140,170,.28) 118px 120px),linear-gradient(90deg,#15181e,#1d212a 50%,#15181e)"></div>`;
+wh += `<div class="plane" style="top:${-depth / 2}px;height:${depth}px;transform:translate3d(0,-150px,${-depth / 2 + 300}px) rotateX(-90deg);background:repeating-linear-gradient(90deg,#0000 0 60px,rgba(242,177,52,.55) 60px 66px,#0000 66px 200px,rgba(76,179,230,.5) 200px 206px,#0000 206px 320px),#0c0e12"></div>`;
+wh += `<div class="end" style="transform:translateZ(${-N * GAP - 200}px)"></div>`;
+world.innerHTML = wh;
+const racks = [...world.querySelectorAll('.rack')];
+const toV = (la, lo) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), -Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
+const LAND3 = LANDV.map(([la, lo]) => toV(la, lo));
+const CEN = CENTRES.map(c => ({ name: c[0], c: c[3], o: c[4], v: toV(c[1], c[2]), ord: rnd() }));
+CEN.sort((a, b) => a.ord - b.ord);
+const cv = $('#cvGlobe'); let gctx;
+function drawGlobe(sp) {
+  const [c, W, H] = fit(cv); const wide = W > 760;
+  const R = wide ? Math.min(W * .3, H * .42) : Math.min(W * .46, H * .3), cx = wide ? W * .68 : W * .5, cy = wide ? H * .52 : H * .7;
+  const rot = -1.25 + seg(sp, .38, 1) * 2.4, tilt = .42, cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+  const pr = v => { const x = v[0] * cr + v[2] * sr, z = -v[0] * sr + v[2] * cr, y = v[1]; return [cx + x * R, cy + (y * ct - z * st) * R, y * st + z * ct]; };
+  const g = c.createRadialGradient(cx, cy, R * .2, cx, cy, R * 1.3); g.addColorStop(0, 'rgba(76,179,230,.10)'); g.addColorStop(1, 'rgba(76,179,230,0)'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R * 1.3, 0, 7); c.fill();
+  c.strokeStyle = 'rgba(200,210,225,.18)'; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+  for (const v of LAND3) { const q = pr(v); if (q[2] < 0) continue; c.fillStyle = `rgba(200,210,225,${(.1 + q[2] * .5).toFixed(2)})`; c.fillRect(q[0] - 1.1, q[1] - 1.1, 2.2, 2.2); }
+  const shown = seg(sp, .42, .62) * CEN.length, om = seg(sp, .74, .84);
+  CEN.forEach((ce, i) => {
+    const a = clamp(shown - i); if (!a) return; const q = pr(ce.v); if (q[2] < -.02) return;
+    const own = !!ce.o, r = (wide ? 4.2 : 3.4) * a * (own ? 1 + om * .5 : 1);
+    const al = own ? 1 : 1 - om * .75;
+    c.globalAlpha = al; c.fillStyle = own && om > 0 ? `rgba(255,255,255,${.25 * om})` : 'rgba(255,74,28,.28)'; c.beginPath(); c.arc(q[0], q[1], r * 2.6, 0, 7); c.fill();
+    c.fillStyle = own && om > 0 ? '#ffffff' : '#ff4a1c'; c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fill(); c.globalAlpha = 1;
+  });
+  c.fillStyle = 'rgba(238,240,243,.75)'; c.font = '13px "Instrument Sans",sans-serif'; c.textAlign = 'right';
+  if (sp > .4) c.fillText('Wikidata (CC0), extraction du 7 décembre 2026 · continents : Natural Earth', W - 16, H - 14);
+}
+DRAW.mach = sp => {
+  const z = ease(seg(sp, 0, .34)) * (N * GAP - 420);
+  if (window.gsap) gsap.set(world, { z, rotationY: -5 + 10 * seg(sp, 0, .34) }); else world.style.transform = `translateZ(${z}px)`;
+  racks.forEach((r, j) => { r.style.visibility = (-Math.floor(j / 2) * GAP - 120 + z) < 420 ? 'visible' : 'hidden'; });
+  const fl = sp < .34 ? 0 : sp < .37 ? seg(sp, .32, .37) : 1 - seg(sp, .37, .44);
+  $('#flash').style.opacity = fl;
+  const gOn = sp >= .37; $('#corr').style.opacity = gOn ? 0 : 1; $('#fog').style.opacity = gOn ? 0 : 1; cv.style.opacity = gOn ? 1 : 0;
+  if (gOn) drawGlobe(sp);
+};
+DRAW.m1 = p => {
+  const t = eo(seg(p, .3, .8)); [['#sh1', 45], ['#sh2', 25], ['#sh3', 15]].forEach(([id, v], i) => { const u = eo(seg(p, .3 + i * .12, .55 + i * .12)); $(id).style.width = v * u + '%'; $(id + 'v').textContent = Math.round(v * u); });
+};
+const TOPC = [['Allemagne', 18], ['États-Unis', 17], ['Royaume-Uni', 13], ['Chine', 11], ['France', 7]];
+$('#cbars').innerHTML = TOPC.map((c, i) => `<div class="cbar"><span>${c[0]}</span><s id="cb${i}"></s><span id="cbv${i}">0</span></div>`).join('');
+DRAW.m2 = p => TOPC.forEach((c, i) => { const u = eo(seg(p, .2 + i * .1, .5 + i * .1)); $('#cb' + i).style.width = (c[1] / 18 * 100 * u) + '%'; $('#cbv' + i).textContent = Math.round(c[1] * u); });
+const OWN = [...new Set(CEN.filter(c => c.o).flatMap(c => c.o.split(', ')))];
+$('#owners').innerHTML = OWN.map(o => `<span>${esc(o)}</span>`).join('');
+DRAW.m3 = p => { [['#k1', 168, '≥ '], ['#k2', 70, ''], ['#k3', 11, ''], ['#k4', 1, '']].forEach(([id, v, pre], i) => { const u = eo(seg(p, .05 + i * .12, .3 + i * .12)); $(id).textContent = pre + Math.round(v * u); }); };
+
+/* ---------- S5 ---------- */
+DRAW.iea = p => {
+  const a = eo(seg(p, .05, .4)), b = eo(seg(p, .42, .85));
+  $('#eb1').style.width = 41.5 * a + '%'; $('#eb1v').textContent = Math.round(415 * a);
+  $('#eb2').style.width = 94.5 * b + '%'; $('#eb2v').textContent = b > 0 ? Math.round(415 + 530 * b) : '';
+  $('#eb2').style.opacity = b > 0 ? 1 : 0;
+};
+DRAW.bloom = p => {
+  const m = eo(seg(p, 0, .28)); $('#bmN').textContent = fr(Math.round(433 * m)) + ' MWh';
+  const a = eo(seg(p, .3, .55)), b = eo(seg(p, .62, .88)), sc = 100 / 55;
+  $('#co2a').style.width = 24.7 * sc * a + '%'; $('#co2b').style.width = 25.8 * sc * b + '%';
+  const v = 24.7 * a + 25.8 * b; $('#bcN').textContent = fr(v, 1) + ' t';
+  $('#bcL').textContent = b > 0 ? 'de CO₂-équivalent, bilan élargi' : 'de CO₂-équivalent, électricité de l\'entraînement';
+  $('#bcC').style.opacity = seg(p, .62, .75);
+};
+DRAW.drop = p => {
+  const t = seg(p, .05, .5), y = 40 + eo(t) * 210, sp = seg(p, .5, .62), lab = seg(p, .55, .75);
+  const dropPath = `M200 ${y - 40} C214 ${y - 16} 226 ${y} 226 ${y + 14} C226 ${y + 30} 214 ${y + 40} 200 ${y + 40} C186 ${y + 40} 174 ${y + 30} 174 ${y + 14} C174 ${y} 186 ${y - 16} 200 ${y - 40} Z`;
+  $('#dropSvg').innerHTML = `<rect x="110" y="300" width="180" height="70" rx="12" fill="rgba(76,179,230,.12)" stroke="rgba(232,243,248,.4)" stroke-width="2"/><rect x="112" y="${352 - sp * 10}" width="176" height="${16 + sp * 10}" rx="10" fill="#4cb3e6" opacity="${.3 + .5 * sp}"/>${t < 1 ? `<path d="${dropPath}" fill="#4cb3e6"/>` : ''}${sp > 0 ? `<circle cx="200" cy="330" r="${10 + sp * 60}" fill="none" stroke="#4cb3e6" stroke-width="2" opacity="${1 - sp}"/>` : ''}<text x="200" y="120" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="52" fill="#e8f3f8" opacity="${lab}">0,26 mL</text><text x="200" y="168" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="34" fill="#ffb38f" opacity="${lab}">0,24 Wh</text><text x="200" y="198" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="15" fill="#e8f3f8" opacity="${lab}">médiane, une requête texte à Gemini</text>`;
+};
+DRAW.tank = p => {
+  const f = eo(seg(p, .05, .85)), top = 60, bot = 400, lvl = bot - (bot - top - 10) * f, ph = p * 24;
+  let wave = `M60 ${lvl}`; for (let x = 60; x <= 340; x += 10) wave += ` L${x} ${(lvl + Math.sin(x / 22 + ph) * 4 * (f > 0 && f < 1 ? 1 : .4)).toFixed(1)}`; wave += ` L340 ${bot} L60 ${bot} Z`;
+  let ticks = ''; for (let k = 0; k <= 7; k++) { const yy = bot - (bot - top - 10) * k / 7; ticks += `<line x1="340" x2="352" y1="${yy}" y2="${yy}" stroke="rgba(232,243,248,.5)"/><text x="358" y="${yy + 4}" font-family="IBM Plex Mono, monospace" font-size="12" fill="rgba(232,243,248,.7)">${k * 100}k</text>`; }
+  $('#tankSvg').innerHTML = `<rect x="56" y="${top - 4}" width="288" height="${bot - top + 8}" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(232,243,248,.4)" stroke-width="2"/>${f > 0 ? `<path d="${wave}" fill="#4cb3e6" opacity=".85"/>` : ''}${ticks}`;
+  $('#tankN').textContent = fr(Math.round(700000 * f / 1000) * 1000) + ' L';
+};
+
+/* ---------- S6 ---------- */
+DRAW.gpu = p => {
+  const [c, W, H] = fit($('#cvGpu')); const n = 16000;
+  const cols = Math.max(20, Math.round(Math.sqrt(n * W / H))), rows = Math.ceil(n / cols), cs = Math.min(W / cols, H / rows), s = Math.max(1, cs * .72);
+  const ox = (W - cols * cs) / 2, oy = (H - rows * cs) / 2, k = Math.floor(n * ease(seg(p, .05, .9)));
+  c.fillStyle = '#2a211c'; for (let i = k; i < n; i++) c.fillRect(ox + (i % cols) * cs, oy + Math.floor(i / cols) * cs, s, s);
+  c.fillStyle = '#c27a45'; for (let i = 0; i < k; i++) c.fillRect(ox + (i % cols) * cs, oy + Math.floor(i / cols) * cs, s, s);
+  c.fillStyle = '#ffd9b3'; for (let i = Math.max(0, k - cols); i < k; i++) c.fillRect(ox + (i % cols) * cs, oy + Math.floor(i / cols) * cs, s, s);
+  $('#gpuN').textContent = fr(Math.round(k / 100) * 100);
+};
+function ring(el, pct, label, col) { el.innerHTML = `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#2a211c" stroke-width="22"/><circle class="arc" cx="100" cy="100" r="80" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="butt" transform="rotate(-90 100 100)" stroke-dasharray="0 503"/></svg><div class="rv">0 %</div><p>${label}</p>`; }
+ring($('#ringTw'), 92, 'des capacités de fabrication des puces de moins de 10 nm à Taïwan, 2019 <a class="src" href="#ref24">[24]</a>', '#c27a45');
+ring($('#ringGa'), 98, 'de la production primaire de gallium en Chine, 2023', '#c9c3d6');
+ring($('#ringCo'), 74, 'de la production minière de cobalt en RDC, 2023', '#2f5fd0');
+const setRing = (el, v) => { el.querySelector('.arc').setAttribute('stroke-dasharray', `${(v / 100 * 502.7).toFixed(1)} 503`); el.querySelector('.rv').textContent = Math.round(v) + ' %'; };
+DRAW.chain = p => { ['#n1', '#n2', '#n3'].forEach((id, i) => { $(id).style.opacity = .15 + .85 * seg(p, .05 + i * .14, .18 + i * .14); }); setRing($('#ringTw'), 92 * eo(seg(p, .5, .92))); };
+DRAW.min = p => { setRing($('#ringGa'), 98 * eo(seg(p, .1, .55))); setRing($('#ringCo'), 74 * eo(seg(p, .4, .85))); };
+$('#wgrid').innerHTML = Array.from({ length: 100 }, () => '<i></i>').join('');
+const wc = [...document.querySelectorAll('#wgrid i')];
+DRAW.waste = p => {
+  const m = eo(seg(p, 0, .3)); $('#wN').textContent = Math.round(62 * m) + ' Mt';
+  const r = 22.3 * eo(seg(p, .3, .65)); wc.forEach((el, i) => el.style.setProperty('--f', (clamp(r - i) * 100).toFixed(0) + '%'));
+  $('#wP').textContent = fr(r, 1);
+  const w = eo(seg(p, .68, .95)), wr = $('#wr'); wr.style.left = (1.2 / 6 * 100) + '%'; wr.style.width = ((5 - 1.2) / 6 * 100 * w) + '%';
+};
+
+/* ---------- chapters, rail, rewind ---------- */
+const chapEls = [...document.querySelectorAll('[data-chap]')];
+const railItems = [['hero', 'Surface'], ['d1', '1 · Les données'], ['d2', '2 · Le tri'], ['d3', '3 · Les mains'], ['d4', '4 · Les machines'], ['d5', '5 · Énergie et eau'], ['d6', '6 · Le matériel'], ['concl', 'Conclusion']];
+$('#rail').innerHTML = railItems.map(r => `<li data-t="${r[0]}"><button type="button">${r[1]}</button></li>`).join('');
+const rli = [...document.querySelectorAll('#rail li')];
+rli.forEach(li => li.querySelector('button').addEventListener('click', () => { const el = document.getElementById(li.dataset.t); scrollTo({ top: el.getBoundingClientRect().top + scrollY + 2, behavior: reduce ? 'auto' : 'smooth' }); }));
+const head = document.querySelector('header.top');
+function onScroll() {
+  let cur = chapEls[0]; for (const s of chapEls) if (s.getBoundingClientRect().top <= 64) cur = s;
+  $('#chap').textContent = cur.dataset.chap; head.style.setProperty('--hc', cur.dataset.hc || '#15110e');
+  let ri = 0; rli.forEach((li, i) => { if (document.getElementById(li.dataset.t).getBoundingClientRect().top <= innerHeight * .5) ri = i; });
+  rli.forEach((li, i) => li.classList.toggle('on', i === ri));
+  $('#prog').style.width = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100) + '%';
+}
+addEventListener('scroll', onScroll, { passive: true });
+function rewind() {
+  document.body.classList.add('rewinding');
+  scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  const check = () => { if (scrollY < 8) document.body.classList.remove('rewinding'); else requestAnimationFrame(check); };
+  requestAnimationFrame(check);
+}
+$('#rw1').addEventListener('click', rewind); $('#rw2').addEventListener('click', rewind);
+
+/* ---------- motion ---------- */
+const keys = [...document.querySelectorAll('[data-beat]')].map(b => b.dataset.beat);
+if (!animated) {
+  keys.forEach(k => run(k, 1)); run('mach', 1);
+  addEventListener('resize', () => { keys.forEach(k => run(k, 1)); run('mach', 1); });
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+  keys.forEach(k => run(k, 0)); run('mach', 0); run('hero', 0);
+  ScrollTrigger.create({ trigger: '#hero', pin: true, start: 'top top', end: '+=110%', scrub: .5, onUpdate: s => run('hero', s.progress) });
+  document.querySelectorAll('.drill .dt').forEach(dt => gsap.fromTo(dt, { y: 90 }, { y: -90, ease: 'none', scrollTrigger: { trigger: dt.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  document.querySelectorAll('.scene.pin').forEach(sc => {
+    const beats = [...sc.querySelectorAll('.beat')];
+    gsap.set(beats.slice(1), { autoAlpha: 0 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sc, pin: true, start: 'top top', end: () => '+=' + Math.round(beats.length * innerHeight * 1.15), scrub: .6, invalidateOnRefresh: true } });
+    beats.forEach((b, i) => {
+      const o = { p: 0 }, k = b.dataset.beat;
+      if (i > 0) { tl.to(beats[i - 1], { autoAlpha: 0, y: -40, duration: .16, ease: 'power1.in' }); tl.fromTo(b, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .16, ease: 'power1.out' }, '>-.04'); }
+      tl.to(o, { p: 1, duration: 1, ease: 'none', onUpdate: () => run(k, o.p) });
+    });
+    tl.to({}, { duration: .25 });
+    if (sc.dataset.bg) { const sp = { p: 0 }; tl.to(sp, { p: 1, duration: tl.duration(), ease: 'none', onUpdate: () => run(sc.dataset.bg, sp.p) }, 0); }
+  });
+  addEventListener('resize', () => { for (const k in LAST) run(k, LAST[k]); });
+  addEventListener('load', () => ScrollTrigger.refresh());
+  if (document.fonts) document.fonts.ready.then(() => { ScrollTrigger.refresh(); for (const k in LAST) run(k, LAST[k]); });
+}
+onScroll();
+}
+</script>
+</body>
+</html>
